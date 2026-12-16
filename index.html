@@ -134,6 +134,29 @@ input{flex:1;font:800 20px "Barlow Condensed",sans-serif;padding:10px 12px;borde
 .cw::after{content:"?";position:absolute;font:400 28px Anton,sans-serif;color:#3b4677}
 .cw.on{background:#fff;border:2px solid #1c2340}.cw.on img{opacity:1;transform:none}.cw.on::after{content:none}
 .face2{width:min(80%,280px);aspect-ratio:1;object-fit:cover;border-radius:16px;border:4px solid #1c2340;display:block;margin:4px auto;box-shadow:0 8px 0 #1c2340}
+.carw{position:relative;margin:0 -18px}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 14% 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.cvb{flex:0 0 74%;scroll-snap-align:center;padding:0;border:0;background:none;cursor:pointer;transition:transform .25s,opacity .25s;transform:scale(.9);opacity:.6;font:inherit;color:inherit}
+.cvb.act{transform:none;opacity:1}
+.cv{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:6px solid var(--gold);box-shadow:0 0 0 4px #1c2340,0 14px 28px rgba(0,0,0,.35),inset 0 0 0 4px #1c2340,inset 0 0 0 9px rgba(255,255,255,.35);
+ background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.28),transparent 60%),repeating-conic-gradient(from 0deg at 50% 40%,var(--c1) 0 9deg,var(--c2) 9deg 18deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:15% 0 4%}
+.cv::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23000' opacity='.12'/%3E%3C/svg%3E");pointer-events:none}
+.medl{width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf0,#f1e4c2 70%);border:6px solid #1c2340;box-shadow:0 0 0 6px var(--gold),0 10px 0 6px rgba(0,0,0,.25);display:grid;place-items:center;flex:none}
+.medl span{font-size:clamp(52px,17vw,88px);line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.3));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.ribbon{position:relative;align-self:stretch;margin:9% -6px 0;background:#1c2340;color:#fff;font:400 clamp(22px,6.4vw,30px)/1 Bangers,Anton,sans-serif;letter-spacing:1px;padding:9px 10px 7px;border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);text-shadow:2px 2px 0 #c8322b;transform:rotate(-3deg)}
+.csub{position:relative;margin:7px 10px 0;color:#fff;font:700 14px/1.15 "Barlow Condensed",sans-serif;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+.chip{position:absolute;top:10px;right:10px;background:var(--gold);color:#1c2340;font:400 14px Anton,sans-serif;letter-spacing:.4px;padding:3px 10px;border-radius:999px;border:2px solid #1c2340;z-index:1}
+.cv.mini{width:150px;margin:2px auto 8px;border-width:5px}
+.cv.mini{padding:12% 0 8%}.cv.mini .medl{width:62%;border-width:4px;box-shadow:0 0 0 4px var(--gold)}
+.cv.mini .medl span{font-size:52px}
+.cv.mini .ribbon{font-size:15px;margin-top:10%;padding:5px 4px 3px;border-width:3px}
+.arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:30px;height:48px;padding:0;opacity:.85;border-radius:12px;border:3px solid #1c2340;background:rgba(247,241,226,.92);color:#1c2340;font:400 34px/1 Anton,sans-serif;cursor:pointer}
+.arr.l{left:2px}.arr.r{right:2px}
+.cdots{display:flex;justify-content:center;gap:7px;margin:2px 0 4px}
+.cdots i{width:10px;height:10px;border-radius:50%;background:#d6c9a8;border:2px solid #1c2340;transition:all .2s}
+.cdots i.on{background:var(--gold);width:24px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -429,7 +452,7 @@ function hallOfFame(){S.on=false;clearInterval(S.timer);
   $('#hofcard').innerHTML=`<div class="hof"><h3>⭐ ${esc(t.name)} ⭐</h3><input id="hn" placeholder="@tuusuario" aria-label="Tu nombre o usuario" maxlength="20" autocapitalize="none" value="${esc(rec.name||'')}"><button class="btn" id="hb" style="margin-top:8px">Crear mi tarjeta</button><div id="hc"></div></div>`;
   wireCard({id,name:t.name,items:LETTERS.map(l=>[l]),date:t.pdate||t.date},t.used||0);$('#hofcard').scrollIntoView({behavior:'smooth'})})}
 function roscoMenu(){S.on=false;clearInterval(S.timer);
- ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button><img class="med" src="img/medallon.webp" alt="Pirlosofía"><h2>El Rosco de Pirlosofía</h2>
+ ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button>${cover({icon:'🔤',col:'#1e3470',col2:'#2f56b0',title:'EL ROSCO DE PIRLOSOFÍA'},true)}
  <ul><li>Una pregunta de fútbol por letra: jugadores, clubes, estadios, entrenadores, selecciones… La respuesta <b>empieza por</b> esa letra (o la <b>contiene</b>).</li><li>Escribe la respuesta y pulsa OK. Si no la sabes, <b>¡PASA!</b> y vuelves a ella en la siguiente vuelta.</li><li>Cada rosco se juega <b>una sola vez</b>. ¡Cada miércoles hay roscos nuevos!</li><li>Tienes <b>3 minutos</b>. Se aceptan nombres sin tildes y pequeñas erratas.</li></ul>
  <p class="tier" style="color:#c8322b;margin:4px 0 0">SEMANA ${weekOf(Date.now())} · roscos nuevos en ${leftTxt(nextBoundary(Date.now()))}</p>
  <div class="pick">${activeRoscos().map(r=>{const b=rec[r.id],t=tierOf(r.id);const lk=lockedUntil(r.id);return `<button class="rc${lk?' lk':''}" data-id="${r.id}" ${lk?'disabled':''}>${medalHTML(r.id)}<span><b>${r.name}</b><small>${r.sub}</small><br>${lk?`<span class="tier" style="color:#c8322b">🔒 Jugado · roscos nuevos en ${leftTxt(lk)}</span><br>`:''}${rec.cur&&rec.cur.id===r.id?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span><br>':''}${t?`<span class="tier ${t}">${tierName(t)}${b!=null?' · '+b+'/25':''}</span><br><small>${nextGoal(r.id)}</small>`:'<small>Sin jugar · ¡a por la medalla!</small>'}</span></button>`}).join('')}</div>
@@ -466,7 +489,7 @@ const GAMES=[
  {key:'ex',icon:'📝',col:'#5c3478',title:'El Examen de Pirlosofía',desc:'5 preguntas, de alevín a leyenda',list:EXAMENES,n:q=>q.qs.length},
  {key:'im',icon:'🕵️',col:'#b0262c',title:'El Impostor',desc:'Tres cumplen la pista y uno sobra. ¿Cuál?',list:IMPOSTORES,n:q=>q.rs.length},
  {key:'tr',icon:'🧭',col:'#1f6f8b',title:'Adivina por la trayectoria',desc:'Salen los escudos de su carrera, uno a uno',list:TRAYECTORIAS,n:q=>q.rs.length},
- {key:'sb',icon:'👤',col:'#2e8c46',title:'¿Te sabes el nombre?',desc:'Mira la cara y escribe su nombre',list:SABES,n:q=>q.rs.length}];
+ {key:'sb',icon:'❓',col:'#2e8c46',title:'¿Te sabes el nombre?',desc:'Mira la cara y escribe su nombre',list:SABES,n:q=>q.rs.length}];
 const LIM={ex:20,im:15,tr:30,sb:30};
 const qr=id=>(rec.quiz=rec.quiz||{},rec.quiz[id]);
 const gOf=id=>GAMES.find(g=>g.list.some(q=>q.id===id));
@@ -474,22 +497,31 @@ function tierQ(s,n){return s===n?'oro':s===n-1?'plata':s===n-2&&n>3?'bronce':s==
 function qMedal(q,g){const r=qr(q.id);if(!r||!r.done)return `<span class="medal none" aria-hidden="true">${g.icon}</span>`;const n=g.n(q),s=r.score,t=tierQ(s,n);return `<span class="medal ${t}" aria-hidden="true">${t==='oro'?'🏆':s+'/'+n}</span>`}
 let Q={t:null,iv:null};
 function stopQ(){clearTimeout(Q.t);clearInterval(Q.iv);Q.t=Q.iv=null}
+function cover(o,mini){return `<div class="cv${mini?' mini':''}" style="--c1:${o.col};--c2:${o.col2||o.col}">
+ ${o.chip&&!mini?`<span class="chip">${o.chip}</span>`:''}<div class="medl"><span>${o.icon}</span></div>
+ <div class="ribbon">${o.title}</div>${o.sub&&!mini?`<div class="csub">${o.sub}</div>`:''}</div>`}
+const CV2={ex:'#7a4a9c',im:'#d64a44',tr:'#2f93b3',sb:'#43aa5e'};
 function home(){S.on=false;clearInterval(S.timer);stopQ();
  const w=activeRoscos(),played=w.filter(r=>lockedUntil(r.id)).length;
- ov(`<img class="med" src="img/medallon.webp" alt="Pirlosofía" style="width:110px;height:110px"><h2>Juegos de Pirlosofía</h2>
- <p style="margin:2px 0 8px">Cada juego se juega <b>una sola vez</b>. Tus medallas van a tu Salón de la fama.</p>
- <div class="pick">
- <button class="rc game" id="g_rosco"><span class="gi" style="background:#1e3470">🔵</span><span><b>El Rosco</b><small>Una pregunta por letra, de la A a la Z</small><br><span class="tier" style="color:#c8322b">SEMANA ${weekOf(Date.now())} · ${played}/${w.length} jugados · nuevos cada miércoles</span></span></button>
- ${GAMES.map(g=>{const d=g.list.filter(q=>(qr(q.id)||{}).done).length;return `<button class="rc game" data-g="${g.key}"><span class="gi" style="background:${g.col}">${g.icon}</span><span><b>${g.title}</b><small>${g.desc}</small><br><span class="tier" style="color:#1f8a4c">${d}/${g.list.length} jugados</span></span></button>`}).join('')}
- </div>
- <button class="btn" id="hofbtn" style="width:100%;margin:6px 0 6px;font-size:21px">🏆 Pulsa aquí para tu Salón de la fama</button>
+ const items=[{k:'rosco',icon:'🔤',col:'#1e3470',col2:'#2f56b0',title:'EL ROSCO',sub:'Una pregunta por letra, de la A a la Z',chip:`SEMANA ${weekOf(Date.now())} · ${played}/${w.length}`},
+  ...GAMES.map(g=>({k:g.key,icon:g.icon,col:g.col,col2:CV2[g.key],title:g.title.toUpperCase(),sub:g.desc,chip:`${g.list.filter(q=>(qr(q.id)||{}).done).length}/${g.list.length} JUGADOS`}))];
+ ov(`<h2 style="margin:2px 0 0">Juegos de Pirlosofía</h2><p class="note" style="margin:2px 0 6px">Desliza y toca un juego · cada uno se juega <b>una sola vez</b></p>
+ <div class="carw"><button class="arr l" id="al" aria-label="Juego anterior">‹</button><div class="car" id="car">${items.map(o=>`<button class="cvb" data-g="${o.k}" aria-label="${o.title}">${cover(o)}</button>`).join('')}</div><button class="arr r" id="ar" aria-label="Juego siguiente">›</button></div>
+ <div class="cdots" id="cdots">${items.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>
+ <button class="btn" id="hofbtn" style="width:100%;margin:8px 0 6px;font-size:21px">🏆 Pulsa aquí para tu Salón de la fama</button>
  <p class="note">Contenido de aficionado, gratuito y no oficial.</p>`);
- $('#g_rosco').onclick=()=>{ac();pending()?resumeScreen():roscoMenu()};$('#hofbtn').onclick=hallOfFame;
- $('#card').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ac();gameMenu(GAMES.find(g=>g.key===b.dataset.g))})}
+ const car=$('#car'),cards=[...car.children],dots=[...$('#cdots').children];
+ const cur=()=>{const c=car.scrollLeft+car.clientWidth/2;let b=0,bd=1e9;cards.forEach((e,k)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;b=k}});return b};
+ const go=k=>{k=Math.max(0,Math.min(cards.length-1,k));car.scrollTo({left:cards[k].offsetLeft-(car.clientWidth-cards[k].offsetWidth)/2,behavior:'smooth'})};
+ let last=0;car.addEventListener('scroll',()=>{const k=cur();dots.forEach((d,j)=>d.classList.toggle('on',j===k));cards.forEach((e,j)=>e.classList.toggle('act',j===k));if(k!==last){last=k;tone(900+k*80,.05,'triangle',.06)}},{passive:true});
+ cards[0].classList.add('act');$('#al').onclick=()=>go(cur()-1);$('#ar').onclick=()=>go(cur()+1);
+ if(Q.homeIdx){const k=Q.homeIdx;requestAnimationFrame(()=>{car.scrollLeft=cards[k].offsetLeft-(car.clientWidth-cards[k].offsetWidth)/2})}
+ $('#hofbtn').onclick=hallOfFame;
+ cards.forEach((b,k)=>b.onclick=()=>{ac();if(k!==cur()){go(k);return}Q.homeIdx=k;const g=b.dataset.g;if(g==='rosco'){pending()?resumeScreen():roscoMenu()}else gameMenu(GAMES.find(x=>x.key===g))})}
 const menu=home;
 const RULES={ex:'Elige una de las 4 respuestas. Tienes <b>20 segundos</b> por pregunta.',im:'Toca al impostor: el único que <b>no</b> cumple la pista. <b>15 segundos</b> por ronda.',tr:'Van saliendo los escudos de su carrera. Cuantos menos necesites, mejor. Tienes <b>30 segundos</b> por jugador.',sb:'Escribe el nombre con el que se le conocía. Vale sin tildes y con pequeñas erratas. <b>30 segundos</b> y un solo intento por cara.'};
 function gameMenu(g){stopQ();
- ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button><div class="gi big" style="background:${g.col}">${g.icon}</div><h2>${g.title}</h2>
+ ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button>${cover({icon:g.icon,col:g.col,col2:CV2[g.key],title:g.title.toUpperCase()},true)}
  <p>${RULES[g.key]}</p><p class="note">Cada quiz se juega <b>una sola vez</b>: si sales a mitad, la pregunta sigue contando.</p>
  <div class="pick">${g.list.map(q=>{const r=qr(q.id),n=g.n(q);return `<button class="rc${r&&r.done?' lk':''}" data-q="${q.id}">${qMedal(q,g)}<span><b>${q.name}</b><small>${q.sub}</small><br>${r&&r.done?`<span class="tier ${tierQ(r.score,n)}">🔒 Jugado · ${r.score}/${n}${tierQ(r.score,n)!=='none'?' · '+tierName(tierQ(r.score,n)):''}</span><br><small>Toca para ver tus respuestas</small>`:r?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span>':`<small>${n} ${g.key==='ex'?'preguntas':g.key==='sb'?'caras':g.key==='tr'?'jugadores':'rondas'} · sin jugar</small>`}</span></button>`}).join('')}</div>
  <p class="legend">🥇 Oro: todas · 🥈 Plata: 1 fallo · 🥉 Bronce: 2 fallos</p>
