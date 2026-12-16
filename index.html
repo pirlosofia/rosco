@@ -327,7 +327,29 @@ const mUI=()=>{$('#mute').textContent=muted?'🔇':'🔊';$('#mute').setAttribut
 $('#mute').onclick=()=>{muted=!muted;mUI();try{localStorage.setItem(KEY+'-mute',muted?'1':'0')}catch(e){}};
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
 function tone(fr,d,type='sine',v=.2,when=0,slide){const a=ac();if(!a||muted)return;const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
-const SFX={ok(){tone(880,.15,'triangle',.25);tone(1320,.25,'triangle',.22,.1)},bad(){tone(180,.35,'sawtooth',.16);tone(140,.4,'sawtooth',.12,.08)},pasa(){tone(600,.18,'sine',.15,0,1200)},tick(){tone(1500,.05,'square',.06)},end(){[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.2,i*.12))}};
+let NB=null;function noiseBuf(){const a=ac();if(!a)return null;if(!NB){NB=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const d=NB.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=.97*b+.03*w;d[i]=w*.5+b*3}}return NB}
+function noise(dur,{type='bandpass',f0=1000,f1,q=1,v=.3,when=0,att=.02,lfo=0}={}){const a=ac();if(!a||muted)return;const t=a.currentTime+when,src=a.createBufferSource();src.buffer=noiseBuf();src.loop=true;
+ const fl=a.createBiquadFilter();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f0,t);if(f1)fl.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ let out=g;if(lfo){const m=a.createGain(),o=a.createOscillator(),og=a.createGain();o.frequency.value=lfo;og.gain.value=.35;m.gain.value=.65;o.connect(og);og.connect(m.gain);g.connect(m);out=m;o.start(t);o.stop(t+dur+.05)}
+ src.connect(fl);fl.connect(g);out.connect(a.destination);src.start(t,Math.random());src.stop(t+dur+.05)}
+const SFX={
+ tap(){tone(1200,.04,'square',.05);tone(700,.05,'triangle',.08,.01)},
+ swipe(){noise(.22,{f0:600,f1:3200,q:.8,v:.22,att:.05})},
+ ok(){ // ¡GOL!: silbato + rugido de la grada + fanfarria
+  tone(2600,.09,'sine',.12);tone(2600,.22,'sine',.12,.12);
+  noise(1.8,{f0:900,q:.6,v:.35,att:.18,lfo:7});noise(1.6,{f0:2400,q:1.2,v:.12,att:.25,lfo:9,when:.05});
+  [523,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',.16,.12+i*.09))},
+ bad(){ // «uyyy» de la grada + golpe al palo
+  tone(160,.09,'square',.18);tone(95,.18,'sine',.3);
+  noise(1.1,{f0:700,f1:260,q:2.5,v:.3,att:.12,lfo:5,when:.05});
+  tone(330,.9,'sawtooth',.05,.05,150);tone(336,.9,'sawtooth',.04,.05,152)},
+ pasa(){noise(.25,{f0:500,f1:2500,q:.8,v:.18,att:.04});tone(600,.18,'sine',.1,0,1200)},
+ tick(){tone(1500,.05,'square',.06)},
+ end(){tone(2600,.25,'sine',.12);tone(2600,.25,'sine',.12,.32);tone(2600,.6,'sine',.12,.64);noise(2.2,{f0:1000,q:.6,v:.3,att:.4,lfo:6,when:.7});[523,659,784,1046,1318].forEach((f,i)=>tone(f,.3,'triangle',.16,.7+i*.12))}};
+// desbloquear el audio en el primer toque (iPhone) y clic en todos los botones
+['pointerdown','touchend'].forEach(ev=>document.addEventListener(ev,()=>ac(),{passive:true}));
+document.addEventListener('click',e=>{const b=e.target.closest('button,.btn,a.btn');if(b&&!b.disabled&&!b.matches('.opt,.ic,#mute'))SFX.tap()},true);
 
 // rosco
 const ring=$('#ring');let NODES=[];
@@ -515,7 +537,7 @@ function home(){S.on=false;clearInterval(S.timer);stopQ();
  const car=$('#car'),cards=[...car.children],dots=[...$('#cdots').children];
  const cur=()=>{const c=car.scrollLeft+car.clientWidth/2;let b=0,bd=1e9;cards.forEach((e,k)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;b=k}});return b};
  const go=k=>{k=Math.max(0,Math.min(cards.length-1,k));car.scrollTo({left:cards[k].offsetLeft-(car.clientWidth-cards[k].offsetWidth)/2,behavior:'smooth'})};
- let last=0;car.addEventListener('scroll',()=>{const k=cur();dots.forEach((d,j)=>d.classList.toggle('on',j===k));cards.forEach((e,j)=>e.classList.toggle('act',j===k));if(k!==last){last=k;tone(900+k*80,.05,'triangle',.06)}},{passive:true});
+ let last=0;car.addEventListener('scroll',()=>{const k=cur();dots.forEach((d,j)=>d.classList.toggle('on',j===k));cards.forEach((e,j)=>e.classList.toggle('act',j===k));if(k!==last){last=k;SFX.swipe()}},{passive:true});
  cards[0].classList.add('act');$('#al').onclick=()=>go(cur()-1);$('#ar').onclick=()=>go(cur()+1);
  if(Q.homeIdx){const k=Q.homeIdx;requestAnimationFrame(()=>{car.scrollLeft=cards[k].offsetLeft-(car.clientWidth-cards[k].offsetWidth)/2})}
  $('#hofbtn').onclick=hallOfFame;
@@ -546,19 +568,19 @@ function showQ(g,q){stopQ();const r=qr(q.id),i=r.st.length;
   <div class="opts">${it[1].map((o,k)=>`<button class="opt" data-k="${k}"><span>${'ABCD'[k]}</span>${esc(o)}</button>`).join('')}</div><div class="fact" id="fact"></div><div id="nx"></div>`);
   const ans=k=>{const ok=k===it[2];record(g,q,ok,k);$('#card').querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.k;b.disabled=true;b.classList.add(j===it[2]?'ok':j===k?'bad':'dim')});
    $('#fact').innerHTML=`<b class="${ok?'g':'r'}">${ok?'¡Correcto!':k<0?'¡Tiempo!':'¡Fallo!'}</b> ${ok?'':'Era <b>'+esc(it[1][it[2]])+'</b>. '}${esc(it[3]||'')}`;nextBtn(g,q)};
-  $('#card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>ans(+b.dataset.k));timer(g,q,i,()=>ans(-1));return}
+  $('#card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{SFX.tap();ans(+b.dataset.k)});timer(g,q,i,()=>ans(-1));return}
  if(g.key==='im'){const it=q.rs[i];ov(`${qTop(g,q,i,LV3[i])}<div class="clue2">PISTA<b>${esc(it[0])}</b></div>
   <div class="imp">${it[1].map((nm,k)=>`<button class="ic" data-k="${k}"><img src="img/q/i${q.k}_${i*4+k+1}.webp" alt="${esc(nm)}"><span>${esc(nm)}</span><em></em></button>`).join('')}</div><div class="fact" id="fact"></div><div id="nx"></div>`);
   const ans=k=>{const ok=k===it[2];record(g,q,ok,k);$('#card').querySelectorAll('.ic').forEach(b=>{const j=+b.dataset.k;b.disabled=true;if(j===it[2]){b.classList.add('imp1');b.querySelector('em').textContent='¡IMPOSTOR!'}else b.classList.add(j===k?'wrong':'fine')});
    $('#fact').innerHTML=`<b class="${ok?'g':'r'}">${ok?'¡Pillado!':k<0?'¡Tiempo!':'¡Ese no era!'}</b> El impostor era <b>${esc(it[1][it[2]])}</b>: ${esc(it[3])}`;nextBtn(g,q)};
-  $('#card').querySelectorAll('.ic').forEach(b=>b.onclick=()=>ans(+b.dataset.k));timer(g,q,i,()=>ans(-1));return}
+  $('#card').querySelectorAll('.ic').forEach(b=>b.onclick=()=>{SFX.tap();ans(+b.dataset.k)});timer(g,q,i,()=>ans(-1));return}
  if(g.key==='tr'){const it=q.rs[i],M=it.clubs.length,STEP=2500;ov(`${qTop(g,q,i,LV3[i])}<div class="qq" style="text-align:center">¿Quién hizo esta carrera?</div>
   <div class="crests" id="cr">${it.clubs.map((c,k)=>`<div class="cw" data-k="${k}"><img src="img/q/e_${c}.webp" alt="${esc(CLUB[c])}"><small>${k+1}</small></div>`).join('')}</div>
   <div class="opts two">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="fact" id="fact"></div><div id="nx"></div>`);
-  let shown=0;const show=n=>{n=Math.min(M,n);if(n>shown){$('#card').querySelectorAll('.cw').forEach(e=>{if(+e.dataset.k<n)e.classList.add('on')});if(shown)SFX.pasa();shown=n}};
+  let shown=0;const show=n=>{n=Math.min(M,n);if(n>shown){$('#card').querySelectorAll('.cw').forEach(e=>{if(+e.dataset.k<n)e.classList.add('on')});if(shown)tone(700+n*60,.08,'triangle',.08);shown=n}};
   const ans=k=>{const ok=k>=0&&it.opts[k]===it.name;record(g,q,ok,shown);show(M);$('#card').querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.k;b.disabled=true;b.classList.add(it.opts[j]===it.name?'ok':j===k?'bad':'dim')});
    $('#fact').innerHTML=`<img class="who" src="img/q/${it.img}.webp" alt="${esc(it.name)}"><b class="${ok?'g':'r'}">${ok?'¡Bien visto!':k<0?'¡Tiempo!':'¡Fallo!'}</b> Era <b>${esc(it.name)}</b>${ok?` y lo sacaste con <b>${shown} de ${M}</b> escudos.`:'.'}<br><small>${it.clubs.map(c=>esc(CLUB[c])).join(' → ')}</small>`;nextBtn(g,q)};
-  $('#card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>ans(+b.dataset.k));timer(g,q,i,()=>ans(-1),el=>show(1+Math.floor(el/STEP)));return}
+  $('#card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{SFX.tap();ans(+b.dataset.k)});timer(g,q,i,()=>ans(-1),el=>show(1+Math.floor(el/STEP)));return}
  if(g.key==='sb'){const it=q.rs[i];ov(`${qTop(g,q,i,LV3[Math.floor(i/2)])}<img class="face2" src="img/q/${it[0]}.webp" alt="¿Quién es?"><div class="qq" style="text-align:center">¿Cómo se llama?</div>
   <form id="sf" autocomplete="off" style="margin-top:6px"><input id="sa" placeholder="Su nombre" aria-label="Su nombre" autocapitalize="words" spellcheck="false"><button class="btn" type="submit">OK</button></form>
   <button class="btn alt" id="nose" style="width:100%;margin-top:8px">No lo sé</button><div class="fact" id="fact"></div><div id="nx"></div>`);
