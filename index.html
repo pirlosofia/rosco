@@ -157,6 +157,8 @@ input{flex:1;font:800 20px "Barlow Condensed",sans-serif;padding:10px 12px;borde
 .cdots{display:flex;justify-content:center;gap:7px;margin:2px 0 4px}
 .cdots i{width:10px;height:10px;border-radius:50%;background:#d6c9a8;border:2px solid #1c2340;transition:all .2s}
 .cdots i.on{background:var(--gold);width:24px;border-radius:6px}
+body.menu main{display:none}
+body.menu .ov{background:transparent}
 </style>
 </head>
 <body>
@@ -427,8 +429,8 @@ function diamondHTML(){const g=golds(),n=activeRoscos().length,on=g===n;
 function medalHTML(id){const t=tierOf(id),b=rec[id];return `<span class="medal ${t||'none'}" aria-hidden="true">${t==='oro'?'🏆':b!=null?b:'A-Z'}</span>`}
 
 // pantallas
-function ov(html){$('#card').innerHTML=html;$('#ov').hidden=false;const b=$('#card').querySelector('button');if(b)b.focus({preventScroll:true})}
-function hideOv(){$('#ov').hidden=true}
+function ov(html){document.body.classList.add('menu');$('#card').innerHTML=html;$('#ov').hidden=false;const b=$('#card').querySelector('button');if(b)b.focus({preventScroll:true})}
+function hideOv(){$('#ov').hidden=true;document.body.classList.remove('menu')}
 
 
 const fdate=t=>{const d=new Date(t);return `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`};
@@ -503,7 +505,7 @@ function cover(o,mini){return `<div class="cv${mini?' mini':''}" style="--c1:${o
 const CV2={ex:'#7a4a9c',im:'#d64a44',tr:'#2f93b3',sb:'#43aa5e'};
 function home(){S.on=false;clearInterval(S.timer);stopQ();
  const w=activeRoscos(),played=w.filter(r=>lockedUntil(r.id)).length;
- const items=[{k:'rosco',icon:'🔤',col:'#1e3470',col2:'#2f56b0',title:'EL ROSCO',sub:'Una pregunta por letra, de la A a la Z',chip:`SEMANA ${weekOf(Date.now())} · ${played}/${w.length}`},
+ const items=[{k:'rosco',icon:'🔤',col:'#1e3470',col2:'#2f56b0',title:'EL ROSCO',sub:'Una pregunta por letra, de la A a la Z',chip:pending()?'▶ A MEDIAS':`SEMANA ${weekOf(Date.now())} · ${played}/${w.length}`},
   ...GAMES.map(g=>({k:g.key,icon:g.icon,col:g.col,col2:CV2[g.key],title:g.title.toUpperCase(),sub:g.desc,chip:`${g.list.filter(q=>(qr(q.id)||{}).done).length}/${g.list.length} JUGADOS`}))];
  ov(`<h2 style="margin:2px 0 0">Juegos de Pirlosofía</h2><p class="note" style="margin:2px 0 6px">Desliza y toca un juego · cada uno se juega <b>una sola vez</b></p>
  <div class="carw"><button class="arr l" id="al" aria-label="Juego anterior">‹</button><div class="car" id="car">${items.map(o=>`<button class="cvb" data-g="${o.k}" aria-label="${o.title}">${cover(o)}</button>`).join('')}</div><button class="arr r" id="ar" aria-label="Juego siguiente">›</button></div>
@@ -582,7 +584,7 @@ function quizHof(){const done=GAMES.flatMap(g=>g.list.filter(q=>(qr(q.id)||{}).d
  ${done.length?`<div class="pick" style="margin:4px 0">${done.map(([g,q])=>{const r=qr(q.id),n=g.n(q),t=tierQ(r.score,n);return `<div class="rc" style="cursor:default">${qMedal(q,g)}<span><b>${q.name}</b><small>${g.title}</small><br><span class="tier ${t}">${tierName(t)} · ${r.score}/${n}</span><br><small>${fdate(r.date)}</small></span></div>`}).join('')}</div>`:'<p>Todavía no has jugado ningún quiz.</p>'}`}
 $('#home').onclick=()=>{if(S.on)persist();home()};
 
-build(activeRoscos()[0].items);if(pending())resumeScreen();else home();
+build(activeRoscos()[0].items);home();
 </script>
 </body>
 </html>
