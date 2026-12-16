@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>El Rosco de Pirlosofía</title>
+<title>Juegos de Pirlosofía · El Rosco y los quizzes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&display=swap" rel="stylesheet">
 <style>
@@ -11,7 +11,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%;background:#0b1230;color:#fff;font:18px/1.35 "Barlow Condensed",system-ui,sans-serif}
 body{background:radial-gradient(circle at 50% 30%,#1b2c63 0,#0b1230 70%) fixed}
-header{height:50px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--navy);border-bottom:4px solid var(--gold)}
+header{position:relative;z-index:20;height:50px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--navy);border-bottom:4px solid var(--gold)}
 header h1{margin:0;font:400 clamp(20px,5vw,26px) Anton,Impact,sans-serif;letter-spacing:.4px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:44px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -42,9 +42,9 @@ input{flex:1;font:800 20px "Barlow Condensed",sans-serif;padding:10px 12px;borde
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1c2340}
 .btn.pasa{background:#fff;font:400 22px Bangers,Anton,sans-serif;letter-spacing:1px;color:#c8322b;width:100%;margin-top:8px}
 .btn.alt{background:#fff}
-.ov{position:fixed;inset:0;display:grid;place-items:center;padding:14px;background:rgba(8,12,32,.82);z-index:10}
+.ov{position:fixed;inset:0;display:grid;place-items:center;padding:64px 14px 14px;background:rgba(8,12,32,.82);z-index:10}
 .ov[hidden]{display:none}
-.card{width:min(100%,440px);max-height:calc(100dvh - 28px);overflow:auto;background:#f7f1e2;color:#1c2340;border:4px solid var(--gold);border-radius:20px;padding:18px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+.card{width:min(100%,440px);max-height:calc(100dvh - 78px);overflow:auto;background:#f7f1e2;color:#1c2340;border:4px solid var(--gold);border-radius:20px;padding:18px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes pop{from{transform:scale(.92);opacity:0}}
 .card h2{margin:4px 0;font:400 clamp(32px,8vw,42px)/1 Bangers,Anton,sans-serif;letter-spacing:1px;color:#c8322b;text-shadow:2px 2px 0 #1c2340}
 .card .med{width:140px;height:140px;border-radius:50%;display:block;margin:0 auto 6px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
@@ -91,10 +91,53 @@ input{flex:1;font:800 20px "Barlow Condensed",sans-serif;padding:10px 12px;borde
 .bigmedal{display:flex;flex-direction:column;align-items:center;margin:10px 0 2px}
 .bigmedal .medal{width:96px;height:96px;font-size:30px}
 .bigmedal .medal::before{top:-20px;width:40px;height:24px}
+.back{display:block;margin:0 0 4px;min-height:38px;font-size:16px;padding:4px 12px}
+.gi{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;border:3px solid #1c2340;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)}
+.gi.big{width:76px;height:76px;font-size:38px;margin:4px auto}
+.rc.game{padding:12px}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{font:400 17px Anton,sans-serif;letter-spacing:.5px;color:#fff;padding:4px 12px;border-radius:999px;border:2px solid #1c2340}
+.qn{font-weight:800;font-size:15px;color:#6b6352;text-align:right}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0 6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#d6c9a8;border:2px solid #1c2340}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}.dots i.cur{background:var(--gold);transform:scale(1.25)}
+.tbar{height:10px;border-radius:6px;background:#e6dcc0;border:2px solid #1c2340;overflow:hidden;margin-bottom:10px}
+.tbar div{height:100%;width:100%;background:var(--ok);transition:width .1s linear}
+.tbar div.low{background:var(--bad)}
+.qq{font:700 22px/1.2 "Barlow Condensed",sans-serif;margin:8px 0;text-align:left}
+.qimg{width:min(70%,240px);border-radius:14px;border:3px solid #1c2340;display:block;margin:4px auto}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 12px;border-radius:14px;border:3px solid #1c2340;background:#fff;color:#1c2340;font:800 20px/1.1 "Barlow Condensed",sans-serif;text-align:left;cursor:pointer;box-shadow:0 4px 0 #1c2340}
+.opts.two .opt{justify-content:center;text-align:center;font-size:18px}
+.opt span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#5c3478;color:#fff;font:400 17px Anton,sans-serif}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #1c2340}
+.opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff}.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+.fact{margin-top:10px;font-size:18px}
+.fact b.g{color:var(--ok)}.fact b.r{color:var(--bad)}
+.fact .who{display:block;height:170px;margin:0 auto 6px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));animation:pop .4s}
+.clue2{background:#1c2340;color:#fff;border-radius:14px;padding:8px 12px;font:400 15px Anton,sans-serif;letter-spacing:1px;color:var(--gold)}
+.clue2 b{display:block;font:400 24px/1.1 Anton,sans-serif;color:#fff;letter-spacing:.3px;margin-top:2px}
+.imp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ic{position:relative;padding:6px 6px 0;border-radius:14px;border:3px solid #1c2340;background:linear-gradient(#e9dcb8,#fff6e0);cursor:pointer;box-shadow:0 4px 0 #1c2340;overflow:hidden;font:inherit;color:#1c2340}
+.ic img{width:100%;aspect-ratio:300/360;object-fit:contain;object-position:50% 100%;display:block}
+.ic span{display:block;margin:0 -6px;padding:5px 2px;background:#1c2340;color:#fff;font:400 17px Anton,sans-serif;letter-spacing:.3px}
+.ic em{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-12deg);font:400 26px Bangers,Anton,sans-serif;letter-spacing:1px;color:#c8322b;background:#fff6e0;border:3px solid #c8322b;border-radius:8px;padding:0 8px;font-style:normal;opacity:0}
+.ic.imp1{border-color:#c8322b;background:#f4c9c4}.ic.imp1 em{opacity:1;animation:pop .35s}.ic.imp1 img{filter:grayscale(1)}
+.ic.fine{border-color:var(--ok)}.ic.wrong{opacity:.55}
+.ic:disabled{cursor:default}
+.crests{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.cw{position:relative;aspect-ratio:1;border-radius:12px;background:#1c2340;display:grid;place-items:center}
+.cw img{width:78%;height:78%;object-fit:contain;opacity:0;transform:scale(.4);transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.cw small{position:absolute;left:4px;top:1px;font:400 12px Anton,sans-serif;color:var(--gold)}
+.cw::after{content:"?";position:absolute;font:400 28px Anton,sans-serif;color:#3b4677}
+.cw.on{background:#fff;border:2px solid #1c2340}.cw.on img{opacity:1;transform:none}.cw.on::after{content:none}
+.face2{width:min(80%,280px);aspect-ratio:1;object-fit:cover;border-radius:16px;border:4px solid #1c2340;display:block;margin:4px auto;box-shadow:0 8px 0 #1c2340}
 </style>
 </head>
 <body>
-<header><h1>El Rosco de Pirlosofía</h1><button class="ib" id="mute" aria-label="Quitar el sonido">🔊</button></header>
+<header><button class="ib" id="home" aria-label="Todos los juegos">🏠</button><h1>Juegos de Pirlosofía</h1><button class="ib" id="mute" aria-label="Quitar el sonido">🔊</button></header>
 <main>
   <div class="top">
     <div class="stat" title="Aciertos"><span class="dot" style="background:var(--ok)"></span><span id="nOk">0</span></div>
@@ -164,6 +207,81 @@ const ROSCOS=[
   ['Y','e','Portero soviético, el único que ha ganado el Balón de Oro (1963)','Yashin',['lev yashin']],
   ['Z','e','Brasileño campeón del mundo como jugador (1958 y 1962) y como seleccionador (1970)','Zagallo',['mario zagallo']],
  ]},
+];
+
+// Quizzes de los vídeos del canal (datos ya comprobados para cada vídeo). Un intento por quiz.
+const LV5=[['ALEVÍN','#2e8c46'],['CADETE','#285aaa'],['JUVENIL','#e28c1e'],['PRIMER EQUIPO','#c4282c'],['LEYENDA','#1e1a18']];
+const LV3=[['FÁCIL','#2e8c46'],['MEDIO','#c9921c'],['LEYENDA','#b0262c']];
+const EXAMENES=[
+ {id:'ex1',name:'El Examen #1',sub:'Mundial 2010, Zidane, el Súper Dépor…',qs:[
+  ['¿Qué selección ganó el Mundial de 2010?',['Brasil','Alemania','España','Países Bajos'],2,'Final: España 1-0 Países Bajos.'],
+  ['¿Qué dorsal llevaba Zidane en la Juventus?',['10','5','23','21'],3,'El 21, en la Juventus de 1996 a 2001.'],
+  ['¿Quién ganó LaLiga 1999-2000?',['Real Madrid','Deportivo','Barça','Valencia'],1,'La primera y única Liga del Dépor.'],
+  ['¿Contra quién perdió el Valencia la final de la Champions 2001?',['Bayern','Real Madrid','Milan','Man. United'],0,'1-1 y 5-4 en los penaltis, en San Siro.'],
+  ['¿Quién marcó en propia puerta el gol de oro de la final de la UEFA 2001, Liverpool-Alavés?',['Contra','Karmona','Geli','Javi Moreno'],2,'Liverpool 5-4 Alavés.']]},
+ {id:'ex2',name:'El Examen #2',sub:'Grecia 2004, Estambul, Ronaldo en el Barça…',qs:[
+  ['¿Qué selección ganó la Eurocopa 2004?',['Grecia','Portugal','Francia','Rep. Checa'],0],
+  ['¿Quién ganó la Champions de 2005 en Estambul?',['Milan','Chelsea','Juventus','Liverpool'],3],
+  ['¿Qué equipo español ganó la Copa de la UEFA 2004?',['Villarreal','Valencia','Espanyol','Sevilla'],1],
+  ['¿Cuántos goles de Liga marcó Ronaldo con el Barça en la 96-97?',['25','30','34','40'],2],
+  ['¿Quién quedó segundo en el Balón de Oro 1997, detrás de Ronaldo?',['Zidane','Bergkamp','Del Piero','Mijatović'],3]]},
+ {id:'ex3',name:'El Examen #3',sub:'Mundial 2002, Cannavaro, Zalayeta…',qs:[
+  ['¿Qué selección ganó el Mundial 2002?',['Alemania','Brasil','Turquía','Francia'],1],
+  ['¿Quién ganó el Balón de Oro 2006?',['Buffon','Henry','Ronaldinho','Cannavaro'],3],
+  ['¿De qué equipo fichó el Arsenal a Thierry Henry?',['Mónaco','PSG','Juventus','Barcelona'],2],
+  ['¿Cuántos goles marcó Ronaldo en el Mundial 2002?',['8','6','10','5'],0],
+  ['¿Quién marcó el gol de la Juventus que eliminó al Madrid en la Champions de 2005?',['Trezeguet','Zalayeta','Del Piero','Ibrahimović'],1]]},
+ {id:'ex4',name:'El Examen #4',sub:'Italia 2006, un balón mítico, la volea de Zidane…',qs:[
+  ['¿Qué selección ganó la final del Mundial 2006?',['Francia','Italia','Alemania','Portugal'],1],
+  ['¿Cómo se llama este balón?',['Fevernova','Teamgeist','Jabulani','Roteiro'],3,'',"img/q/roteiro.webp"],
+  ['¿Qué equipo ganó la Copa de la UEFA en 2006 y en 2007?',['Sevilla','Espanyol','Middlesbrough','Valencia'],0],
+  ['¿Contra qué equipo marcó Zidane su volea en la final de la Champions 2002?',['Bayern','Valencia','Leverkusen','Mónaco'],2],
+  ['¿Contra quién ganó el Mallorca su primera Copa del Rey, en 2003?',['Betis','Recreativo','Osasuna','Zaragoza'],1]]},
+ {id:'ex5',name:'El Examen #5',sub:'Eurocopa 2008, Ronaldinho, el Alcorconazo…',qs:[
+  ['¿Qué selección ganó la Eurocopa 2008?',['España','Alemania','Rusia','Turquía'],0],
+  ['¿En qué club jugaba Ronaldinho cuando ganó el Mundial 2002?',['Barça','Grêmio','PSG','Milan'],2],
+  ['¿Quién fue el portero del Valencia en las finales de Champions de 2000 y 2001?',['Palop','Molina','Zubizarreta','Cañizares'],3],
+  ['¿Qué equipo de Segunda B le metió un 4-0 al Madrid en la Copa de 2009?',['Real Unión','Alcorcón','Toledo','Figueres'],1],
+  ['¿Quién marcó el gol de oro de la final de la Eurocopa 2000?',['Wiltord','Henry','Trezeguet','Pires'],2]]},
+];
+const IMPOSTORES=[
+ {id:'im2',name:'El Impostor #2',sub:'Balón de Oro, Valencia y finales de Champions',k:2,rs:[
+  ['Ganaron el Balón de Oro',['Ronaldinho','Kaká','Owen','Raúl'],3,'2001: el Balón de Oro fue para Owen.'],
+  ['Jugaron en el Valencia',['Ortega','Kily González','Saviola','David Silva'],2,'Barça, Sevilla, Madrid, Málaga… nunca el Valencia.'],
+  ['Marcaron en una final de Champions',['Morientes','Henry','Belletti','Crespo'],1,'Finales de 2006 y 2009: cero goles.']]},
+ {id:'im3',name:'El Impostor #3',sub:'Francia 98, la Champions y el derbi de Milán',k:3,rs:[
+  ['Campeones del Mundo con Francia 98',['Henry','Anelka','Zidane','Pires'],1,'Anelka no estuvo en la lista de Francia 98.'],
+  ['Ganaron la Champions',['Deco','Morientes','Ronaldo','Makélélé'],2,'El Fenómeno nunca ganó la Champions.'],
+  ['Jugaron en el Inter y en el Milan',['Crespo','Vieri','Pirlo','Batistuta'],3,'Fiorentina, Roma e Inter… nunca el Milan.']]},
+ {id:'im4',name:'El Impostor #4',sub:'Finales del Mundial, Madrid-Atlético y la Bota de Oro',k:4,rs:[
+  ['Marcaron en una final del Mundial',['Petit','Totti','Materazzi','Iniesta'],1,'Totti no marcó en la final de 2006.'],
+  ['Jugaron en el Madrid y en el Atlético',['Hugo Sánchez','Schuster','Solari','Futre'],3,'Atlético sí, Madrid nunca.'],
+  ['Ganaron la Bota de Oro europea',['Jardel','K. Phillips','Trezeguet','Luca Toni'],2,'Nunca la ganó… Jardel, dos veces.']]},
+ {id:'im5',name:'El Impostor #5',sub:'Espanyol-Barça, Pichichis y la Champions con dos clubes',k:5,rs:[
+  ['Jugaron en el Espanyol y en el Barça',['De la Peña','Tamudo','Coutinho',"Eto'o"],1,'Espanyol sí, Barça nunca.'],
+  ['Fueron Pichichi de LaLiga',['Pizzi','Güiza','Villa','Zamorano'],2,"En 2006 se lo quitó Eto'o por un gol."],
+  ['Ganaron la Champions con dos clubes',['Figo','Seedorf','Desailly','Paulo Sousa'],0,'Figo solo la ganó con el Madrid.']]},
+ {id:'im6',name:'El Impostor #6',sub:'Chelsea-City, la Premier y jugador-entrenador',k:6,rs:[
+  ['Jugaron en el Chelsea y en el City',['Lampard','Agüero','De Bruyne','Sterling'],1,'Agüero: City sí, Chelsea nunca.'],
+  ['Jugaron en la Premier',['Joaquín','Hierro','Mendieta','Morientes'],0,'Betis, Valencia, Málaga y Fiorentina.'],
+  ['Ganaron la Champions como jugador y como entrenador',['Guardiola','Rijkaard','Luis Enrique','Zidane'],2,'3 como entrenador, 0 como jugador.']]},
+];
+const CLUB={atletico:'Atlético de Madrid',liverpool:'Liverpool',chelsea:'Chelsea',milan:'Milan',sagan_tosu:'Sagan Tosu',independiente:'Independiente',man_utd:'Manchester United',villarreal:'Villarreal',inter:'Inter',internacional:'Internacional',cerezo:'Cerezo Osaka',penarol:'Peñarol',mumbai:'Mumbai City',kitchee:'Kitchee',barcelona:'Barcelona',celta:'Celta',madrid:'Real Madrid',burdeos:'Burdeos',zaragoza:'Zaragoza',nyrb:'New York Red Bulls'};
+const TRAYECTORIAS=[
+ {id:'tr1',name:'Adivina por la trayectoria #1',sub:'Tres jugadores, de fácil a leyenda',rs:[
+  {clubs:['atletico','liverpool','chelsea','milan','atletico','sagan_tosu'],img:'t_torres',name:'Fernando Torres',opts:['Fernando Morientes','Fernando Torres','David Villa','Raúl']},
+  {clubs:['independiente','man_utd','villarreal','atletico','inter','internacional','cerezo','penarol','mumbai','kitchee'],img:'t_forlan',name:'Diego Forlán',opts:['Diego Milito','Álvaro Recoba','Diego Forlán','Sebastián Abreu']},
+  {clubs:['barcelona','celta','madrid','burdeos','madrid','zaragoza','nyrb','kitchee'],img:'t_celades',name:'Albert Celades',opts:['Iván de la Peña','Albert Ferrer','Gerard López','Albert Celades']}]},
+];
+const SABES=[
+ {id:'sb1',name:'¿Te sabes el nombre? #1',sub:'Seis caras de LaLiga',rs:[
+  ['s1_1','Roberto Carlos',[]],['s1_2','Valerón',['juan carlos valeron']],
+  ['s1_3','Mista',['miguel angel ferrer']],['s1_4','Edu',[]],
+  ['s1_5','Gustavo López',['gustavo lopez','gus lopez']],['s1_6','Zapater',['alberto zapater']]]},
+ {id:'sb2',name:'¿Te sabes el nombre? #2',sub:'Seis caras de la Serie A',rs:[
+  ['s2_totti','Totti',['francesco totti']],['s2_delpiero','Del Piero',['alessandro del piero','delpiero']],
+  ['s2_gattuso','Gattuso',['gennaro gattuso','rino gattuso']],['s2_emerson','Emerson',['emerson ferreira']],
+  ['s2_nakata','Nakata',['hidetoshi nakata']],['s2_tudor','Tudor',['igor tudor']]]},
 ];
 
 </script>
@@ -297,20 +415,21 @@ function hallOfFame(){S.on=false;clearInterval(S.timer);
  const perf=ids.filter(id=>T[id].perfect),nd=Object.keys(D).length;
  const weeks=[...new Set(ids.map(id=>T[id].week||1))].sort((a,b)=>b-a);
  const row=id=>{const t=T[id],tr=tierOf(id);return `<div class="rc" style="cursor:default">${medalHTML(id)}<span><b>${esc(t.name)}</b><small>${esc(t.sub||'')}</small><br><span class="tier ${tr}">${tierName(tr)} · ${t.best}/25</span><br><small>${fdate(t.date)}</small>${t.perfect?`<br><button class="btn" data-card="${id}" style="min-height:40px;padding:4px 12px;font-size:16px;margin-top:6px">⭐ Ver mi tarjeta</button>`:''}</span></div>`};
- ov(`<h2>🏆 Tu Salón de la fama</h2>
+ ov(`<h2>🏆 Tu Salón de la fama</h2><p class="tier" style="color:#c8322b;margin:10px 0 0;text-align:left;font-size:20px">EL ROSCO</p>
  <div class="sum" style="flex-wrap:wrap"><span>💎 ${nd}</span><span>🥇 ${cnt.oro}</span><span>🥈 ${cnt.plata}</span><span>🥉 ${cnt.bronce}</span><span>⭐ ${perf.length}</span></div>
  <p class="legend">💎 Diamantes · 🥇 Oros · 🥈 Platas · 🥉 Bronces · ⭐ Roscos completos a la primera</p>
  ${ids.length?weeks.map(w=>`<p class="tier" style="color:#c8322b;margin:14px 0 4px;text-align:left">SEMANA ${w}${D[w]?' · 💎 DIAMANTE':''}</p><div class="pick" style="margin:4px 0">${ids.filter(id=>(T[id].week||1)===w).map(row).join('')}</div>`).join('')
-  :'<p style="margin:14px 0">Todavía no tienes trofeos. ¡Juega tu primer rosco y empieza tu colección!</p>'}
+  :'<p style="margin:14px 0">Todavía no tienes trofeos de roscos. ¡Juega tu primer rosco!</p>'}
+ ${quizHof()}
  <div id="hofcard"></div>
  <p class="note">Tus trofeos se guardan en este móvil y este navegador.</p>
- <button class="btn" id="back">Volver a los roscos</button>`);
+ <button class="btn" id="back">Volver a los juegos</button>`);
  $('#back').onclick=menu;
  $('#card').querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const id=b.dataset.card,t=T[id];
   $('#hofcard').innerHTML=`<div class="hof"><h3>⭐ ${esc(t.name)} ⭐</h3><input id="hn" placeholder="@tuusuario" aria-label="Tu nombre o usuario" maxlength="20" autocapitalize="none" value="${esc(rec.name||'')}"><button class="btn" id="hb" style="margin-top:8px">Crear mi tarjeta</button><div id="hc"></div></div>`;
   wireCard({id,name:t.name,items:LETTERS.map(l=>[l]),date:t.pdate||t.date},t.used||0);$('#hofcard').scrollIntoView({behavior:'smooth'})})}
-function menu(){S.on=false;clearInterval(S.timer);
- ov(`<img class="med" src="img/medallon.webp" alt="Pirlosofía"><h2>El Rosco de Pirlosofía</h2>
+function roscoMenu(){S.on=false;clearInterval(S.timer);
+ ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button><img class="med" src="img/medallon.webp" alt="Pirlosofía"><h2>El Rosco de Pirlosofía</h2>
  <ul><li>Una pregunta de fútbol por letra: jugadores, clubes, estadios, entrenadores, selecciones… La respuesta <b>empieza por</b> esa letra (o la <b>contiene</b>).</li><li>Escribe la respuesta y pulsa OK. Si no la sabes, <b>¡PASA!</b> y vuelves a ella en la siguiente vuelta.</li><li>Cada rosco se juega <b>una sola vez</b>. ¡Cada miércoles hay roscos nuevos!</li><li>Tienes <b>3 minutos</b>. Se aceptan nombres sin tildes y pequeñas erratas.</li></ul>
  <p class="tier" style="color:#c8322b;margin:4px 0 0">SEMANA ${weekOf(Date.now())} · roscos nuevos en ${leftTxt(nextBoundary(Date.now()))}</p>
  <div class="pick">${activeRoscos().map(r=>{const b=rec[r.id],t=tierOf(r.id);const lk=lockedUntil(r.id);return `<button class="rc${lk?' lk':''}" data-id="${r.id}" ${lk?'disabled':''}>${medalHTML(r.id)}<span><b>${r.name}</b><small>${r.sub}</small><br>${lk?`<span class="tier" style="color:#c8322b">🔒 Jugado · roscos nuevos en ${leftTxt(lk)}</span><br>`:''}${rec.cur&&rec.cur.id===r.id?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span><br>':''}${t?`<span class="tier ${t}">${tierName(t)}${b!=null?' · '+b+'/25':''}</span><br><small>${nextGoal(r.id)}</small>`:'<small>Sin jugar · ¡a por la medalla!</small>'}</span></button>`}).join('')}</div>
@@ -318,7 +437,7 @@ function menu(){S.on=false;clearInterval(S.timer);
  <p class="legend">🥇 Oro: las 25 · 🥈 Plata: 1 fallo · 🥉 Bronce: 2 fallos · 💎 Diamante: oro en los dos</p>
  <button class="btn" id="hofbtn" style="width:100%;margin:10px 0 6px;font-size:21px">🏆 Pulsa aquí para tu Salón de la fama</button>
  <p class="note">Contenido de aficionado, gratuito y no oficial.</p>`);
- $('#hofbtn').onclick=hallOfFame;
+ $('#hofbtn').onclick=hallOfFame;$('#tohome').onclick=home;
  $('#card').querySelectorAll('.rc[data-id]').forEach(b=>b.onclick=()=>{ac();start(ROSCOS.find(r=>r.id===b.dataset.id))})}
 function finish(timeout){if(!S.on)return;S.on=false;clearInterval(S.timer);paint();SFX.end();rec.lock=rec.lock||{};rec.lock[S.r.id]=nextBoundary(Date.now());delete rec.cur;save();
  const r=S.r,ok=S.nOk,used=TIME-Math.max(0,S.left),prev=rec[r.id],before=tierOf(r.id),gBefore=golds(),nb=prev==null||ok>prev;if(nb){rec[r.id]=ok}save();const after=tierOf(r.id),up=after&&after!=='none'&&after!==before;
@@ -336,13 +455,102 @@ function finish(timeout){if(!S.on)return;S.on=false;clearInterval(S.timer);paint
   <input id="hn" placeholder="@tuusuario" aria-label="Tu nombre o usuario" maxlength="20" autocapitalize="none" value="${esc(rec.name||'')}"><button class="btn" id="hb" style="margin-top:8px">Crear mi tarjeta</button><div id="hc"></div></div>`
   :`<p class="note"><b>Rosco completo.</b> Para el Salón de la fama solo cuenta el primer intento.</p>`):''}
  <div class="list">${r.items.map((it,i)=>`<div><span class="lt" style="background:${col[S.st[i]]}">${it[0]}</span>${it[3]}</div>`).join('')}</div>
- <p class="note" style="margin:10px 0 4px">🔒 Ya has jugado este rosco. <b>Roscos nuevos en ${leftTxt(rec.lock[r.id])}</b>.</p><button class="btn" id="hofb2">🏆 Mi Salón de la fama</button> <button class="btn alt" id="mn">Otro rosco</button>
+ <p class="note" style="margin:10px 0 4px">🔒 Ya has jugado este rosco. <b>Roscos nuevos en ${leftTxt(rec.lock[r.id])}</b>.</p><button class="btn" id="hofb2">🏆 Mi Salón de la fama</button> <button class="btn alt" id="mn">Más juegos</button>
  <p style="margin:12px 0 0"><b>Reta a un amigo</b></p>${inviteUI(txt,'inv')}`);
  $('#mn').onclick=menu;$('#hofb2').onclick=hallOfFame;if(ok===25&&S.first)wireCard(r,used);
  wireInvite(txt,'inv');}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.on){S.busy=true;ov(`<h2>PAUSA</h2><p>El reloj está parado.</p><button class="btn" id="go">Seguir</button>`);$('#go').onclick=()=>{hideOv();S.busy=false;$('#ans').focus({preventScroll:true})}}});
 (function(){rec.trophies=rec.trophies||{};ROSCOS.forEach(r=>{if(rec[r.id]!=null&&!rec.trophies[r.id])rec.trophies[r.id]={name:r.name,sub:r.sub,week:r.week||1,best:rec[r.id],date:Date.now()}});save()})();
-build(activeRoscos()[0].items);if(pending())resumeScreen();else menu();
+// ===================== QUIZZES DE LOS VÍDEOS =====================
+const GAMES=[
+ {key:'ex',icon:'📝',col:'#5c3478',title:'El Examen de Pirlosofía',desc:'5 preguntas, de alevín a leyenda',list:EXAMENES,n:q=>q.qs.length},
+ {key:'im',icon:'🕵️',col:'#b0262c',title:'El Impostor',desc:'Tres cumplen la pista y uno sobra. ¿Cuál?',list:IMPOSTORES,n:q=>q.rs.length},
+ {key:'tr',icon:'🧭',col:'#1f6f8b',title:'Adivina por la trayectoria',desc:'Salen los escudos de su carrera, uno a uno',list:TRAYECTORIAS,n:q=>q.rs.length},
+ {key:'sb',icon:'👤',col:'#2e8c46',title:'¿Te sabes el nombre?',desc:'Mira la cara y escribe su nombre',list:SABES,n:q=>q.rs.length}];
+const LIM={ex:20,im:15,tr:30,sb:30};
+const qr=id=>(rec.quiz=rec.quiz||{},rec.quiz[id]);
+const gOf=id=>GAMES.find(g=>g.list.some(q=>q.id===id));
+function tierQ(s,n){return s===n?'oro':s===n-1?'plata':s===n-2&&n>3?'bronce':s===n-2&&n===3?'bronce':'none'}
+function qMedal(q,g){const r=qr(q.id);if(!r||!r.done)return `<span class="medal none" aria-hidden="true">${g.icon}</span>`;const n=g.n(q),s=r.score,t=tierQ(s,n);return `<span class="medal ${t}" aria-hidden="true">${t==='oro'?'🏆':s+'/'+n}</span>`}
+let Q={t:null,iv:null};
+function stopQ(){clearTimeout(Q.t);clearInterval(Q.iv);Q.t=Q.iv=null}
+function home(){S.on=false;clearInterval(S.timer);stopQ();
+ const w=activeRoscos(),played=w.filter(r=>lockedUntil(r.id)).length;
+ ov(`<img class="med" src="img/medallon.webp" alt="Pirlosofía" style="width:110px;height:110px"><h2>Juegos de Pirlosofía</h2>
+ <p style="margin:2px 0 8px">Cada juego se juega <b>una sola vez</b>. Tus medallas van a tu Salón de la fama.</p>
+ <div class="pick">
+ <button class="rc game" id="g_rosco"><span class="gi" style="background:#1e3470">🔵</span><span><b>El Rosco</b><small>Una pregunta por letra, de la A a la Z</small><br><span class="tier" style="color:#c8322b">SEMANA ${weekOf(Date.now())} · ${played}/${w.length} jugados · nuevos cada miércoles</span></span></button>
+ ${GAMES.map(g=>{const d=g.list.filter(q=>(qr(q.id)||{}).done).length;return `<button class="rc game" data-g="${g.key}"><span class="gi" style="background:${g.col}">${g.icon}</span><span><b>${g.title}</b><small>${g.desc}</small><br><span class="tier" style="color:#1f8a4c">${d}/${g.list.length} jugados</span></span></button>`}).join('')}
+ </div>
+ <button class="btn" id="hofbtn" style="width:100%;margin:6px 0 6px;font-size:21px">🏆 Pulsa aquí para tu Salón de la fama</button>
+ <p class="note">Contenido de aficionado, gratuito y no oficial.</p>`);
+ $('#g_rosco').onclick=()=>{ac();pending()?resumeScreen():roscoMenu()};$('#hofbtn').onclick=hallOfFame;
+ $('#card').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ac();gameMenu(GAMES.find(g=>g.key===b.dataset.g))})}
+const menu=home;
+const RULES={ex:'Elige una de las 4 respuestas. Tienes <b>20 segundos</b> por pregunta.',im:'Toca al impostor: el único que <b>no</b> cumple la pista. <b>15 segundos</b> por ronda.',tr:'Van saliendo los escudos de su carrera. Cuantos menos necesites, mejor. Tienes <b>30 segundos</b> por jugador.',sb:'Escribe el nombre con el que se le conocía. Vale sin tildes y con pequeñas erratas. <b>30 segundos</b> y un solo intento por cara.'};
+function gameMenu(g){stopQ();
+ ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button><div class="gi big" style="background:${g.col}">${g.icon}</div><h2>${g.title}</h2>
+ <p>${RULES[g.key]}</p><p class="note">Cada quiz se juega <b>una sola vez</b>: si sales a mitad, la pregunta sigue contando.</p>
+ <div class="pick">${g.list.map(q=>{const r=qr(q.id),n=g.n(q);return `<button class="rc${r&&r.done?' lk':''}" data-q="${q.id}">${qMedal(q,g)}<span><b>${q.name}</b><small>${q.sub}</small><br>${r&&r.done?`<span class="tier ${tierQ(r.score,n)}">🔒 Jugado · ${r.score}/${n}${tierQ(r.score,n)!=='none'?' · '+tierName(tierQ(r.score,n)):''}</span><br><small>Toca para ver tus respuestas</small>`:r?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span>':`<small>${n} ${g.key==='ex'?'preguntas':g.key==='sb'?'caras':g.key==='tr'?'jugadores':'rondas'} · sin jugar</small>`}</span></button>`}).join('')}</div>
+ <p class="legend">🥇 Oro: todas · 🥈 Plata: 1 fallo · 🥉 Bronce: 2 fallos</p>
+ <button class="btn" id="hofbtn" style="width:100%;margin-top:8px">🏆 Mi Salón de la fama</button>`);
+ $('#tohome').onclick=home;$('#hofbtn').onclick=hallOfFame;
+ $('#card').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ac();const q=g.list.find(x=>x.id===b.dataset.q),r=qr(q.id);r&&r.done?qResult(g,q,false):playQ(g,q)})}
+function playQ(g,q){stopQ();rec.quiz=rec.quiz||{};if(!rec.quiz[q.id]){rec.quiz[q.id]={st:[],x:[],date:Date.now()};save()}const r=qr(q.id);
+ if(r.st.length>=g.n(q))return endQ(g,q);showQ(g,q)}
+function qTop(g,q,i,lv){const n=g.n(q),r=qr(q.id);return `<div class="qtop"><span class="pill" style="background:${lv[1]}">${lv[0]}</span><span class="qn">${q.name} · ${i+1}/${n}</span></div>
+ <div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k<r.st.length?(r.st[k]?'ok':'bad'):k===i?'cur':''}"></i>`).join('')}</div><div class="tbar"><div id="tb"></div></div>`}
+function timer(g,q,i,onEnd,onTick){const r=qr(q.id);if(!r.cur||r.cur.i!==i){r.cur={i,t0:Date.now()};save()}const L=LIM[g.key]*1000,t0=r.cur.t0;
+ const upd=()=>{const el=Date.now()-t0,left=Math.max(0,L-el);const b=$('#tb');if(b){b.style.width=(left/L*100)+'%';b.classList.toggle('low',left<5000)}
+  if(onTick)onTick(el);if(left<=0){stopQ();onEnd()}else if(left<5000&&Math.floor(left/1000)!==Q.lastS){Q.lastS=Math.floor(left/1000);SFX.tick()}};
+ Q.iv=setInterval(upd,100);upd()}
+function record(g,q,ok,x){const r=qr(q.id);stopQ();r.st.push(ok?1:0);r.x.push(x==null?null:x);delete r.cur;save();ok?SFX.ok():SFX.bad();
+ const d=$('.dots i.cur');if(d){d.className=ok?'ok':'bad'}}
+function nextBtn(g,q){const r=qr(q.id),last=r.st.length>=g.n(q);const w=$('#nx');w.innerHTML=`<button class="btn" id="nxb" style="width:100%;margin-top:12px;font-size:21px">${last?'Ver resultado ▶':'Siguiente ▶'}</button>`;$('#nxb').onclick=()=>last?endQ(g,q):showQ(g,q);$('#nxb').focus({preventScroll:true})}
+function showQ(g,q){stopQ();const r=qr(q.id),i=r.st.length;
+ if(g.key==='ex'){const it=q.qs[i];ov(`${qTop(g,q,i,LV5[i]||LV5[4])}${it[4]?`<img class="qimg" src="${it[4]}" alt="Balón de la pregunta">`:''}<div class="qq">${esc(it[0])}</div>
+  <div class="opts">${it[1].map((o,k)=>`<button class="opt" data-k="${k}"><span>${'ABCD'[k]}</span>${esc(o)}</button>`).join('')}</div><div class="fact" id="fact"></div><div id="nx"></div>`);
+  const ans=k=>{const ok=k===it[2];record(g,q,ok,k);$('#card').querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.k;b.disabled=true;b.classList.add(j===it[2]?'ok':j===k?'bad':'dim')});
+   $('#fact').innerHTML=`<b class="${ok?'g':'r'}">${ok?'¡Correcto!':k<0?'¡Tiempo!':'¡Fallo!'}</b> ${ok?'':'Era <b>'+esc(it[1][it[2]])+'</b>. '}${esc(it[3]||'')}`;nextBtn(g,q)};
+  $('#card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>ans(+b.dataset.k));timer(g,q,i,()=>ans(-1));return}
+ if(g.key==='im'){const it=q.rs[i];ov(`${qTop(g,q,i,LV3[i])}<div class="clue2">PISTA<b>${esc(it[0])}</b></div>
+  <div class="imp">${it[1].map((nm,k)=>`<button class="ic" data-k="${k}"><img src="img/q/i${q.k}_${i*4+k+1}.webp" alt="${esc(nm)}"><span>${esc(nm)}</span><em></em></button>`).join('')}</div><div class="fact" id="fact"></div><div id="nx"></div>`);
+  const ans=k=>{const ok=k===it[2];record(g,q,ok,k);$('#card').querySelectorAll('.ic').forEach(b=>{const j=+b.dataset.k;b.disabled=true;if(j===it[2]){b.classList.add('imp1');b.querySelector('em').textContent='¡IMPOSTOR!'}else b.classList.add(j===k?'wrong':'fine')});
+   $('#fact').innerHTML=`<b class="${ok?'g':'r'}">${ok?'¡Pillado!':k<0?'¡Tiempo!':'¡Ese no era!'}</b> El impostor era <b>${esc(it[1][it[2]])}</b>: ${esc(it[3])}`;nextBtn(g,q)};
+  $('#card').querySelectorAll('.ic').forEach(b=>b.onclick=()=>ans(+b.dataset.k));timer(g,q,i,()=>ans(-1));return}
+ if(g.key==='tr'){const it=q.rs[i],M=it.clubs.length,STEP=2500;ov(`${qTop(g,q,i,LV3[i])}<div class="qq" style="text-align:center">¿Quién hizo esta carrera?</div>
+  <div class="crests" id="cr">${it.clubs.map((c,k)=>`<div class="cw" data-k="${k}"><img src="img/q/e_${c}.webp" alt="${esc(CLUB[c])}"><small>${k+1}</small></div>`).join('')}</div>
+  <div class="opts two">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="fact" id="fact"></div><div id="nx"></div>`);
+  let shown=0;const show=n=>{n=Math.min(M,n);if(n>shown){$('#card').querySelectorAll('.cw').forEach(e=>{if(+e.dataset.k<n)e.classList.add('on')});if(shown)SFX.pasa();shown=n}};
+  const ans=k=>{const ok=k>=0&&it.opts[k]===it.name;record(g,q,ok,shown);show(M);$('#card').querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.k;b.disabled=true;b.classList.add(it.opts[j]===it.name?'ok':j===k?'bad':'dim')});
+   $('#fact').innerHTML=`<img class="who" src="img/q/${it.img}.webp" alt="${esc(it.name)}"><b class="${ok?'g':'r'}">${ok?'¡Bien visto!':k<0?'¡Tiempo!':'¡Fallo!'}</b> Era <b>${esc(it.name)}</b>${ok?` y lo sacaste con <b>${shown} de ${M}</b> escudos.`:'.'}<br><small>${it.clubs.map(c=>esc(CLUB[c])).join(' → ')}</small>`;nextBtn(g,q)};
+  $('#card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>ans(+b.dataset.k));timer(g,q,i,()=>ans(-1),el=>show(1+Math.floor(el/STEP)));return}
+ if(g.key==='sb'){const it=q.rs[i];ov(`${qTop(g,q,i,LV3[Math.floor(i/2)])}<img class="face2" src="img/q/${it[0]}.webp" alt="¿Quién es?"><div class="qq" style="text-align:center">¿Cómo se llama?</div>
+  <form id="sf" autocomplete="off" style="margin-top:6px"><input id="sa" placeholder="Su nombre" aria-label="Su nombre" autocapitalize="words" spellcheck="false"><button class="btn" type="submit">OK</button></form>
+  <button class="btn alt" id="nose" style="width:100%;margin-top:8px">No lo sé</button><div class="fact" id="fact"></div><div id="nx"></div>`);
+  const ans=v=>{const ok=v!=null&&(correct(v,[0,0,0,it[1],it[2]])||[it[1],...it[2]].some(o=>{const u=flat(v),f=flat(o);return f.length>=5&&f.length<6&&lev(u,f)<=1}));record(g,q,ok,v||'');$('#sa').disabled=true;$('#sf button').disabled=true;$('#nose').remove();
+   $('#fact').innerHTML=`<b class="${ok?'g':'r'}">${ok?'¡Correcto!':v==null?'¡Tiempo!':v===''?'¡Una pena!':'¡Fallo!'}</b> Es <b>${esc(it[1])}</b>.`;nextBtn(g,q)};
+  $('#sf').onsubmit=e=>{e.preventDefault();const v=$('#sa').value;if(!flat(v)){$('#sa').focus();return}ans(v)};$('#nose').onclick=()=>ans('');
+  setTimeout(()=>{const a=$('#sa');if(a)a.focus({preventScroll:true})},60);timer(g,q,i,()=>ans(null));return}}
+function endQ(g,q){const r=qr(q.id),n=g.n(q);if(!r.done){r.done=true;r.score=r.st.reduce((a,b)=>a+b,0);r.date=Date.now();save();SFX.end()}qResult(g,q,true)}
+function qResult(g,q,fresh){stopQ();const r=qr(q.id),n=g.n(q),s=r.score,t=tierQ(s,n);
+ const msg=s===n?'¡PLENO! Eres un pirlosófico del balón.':s>=n-1?'Casi perfecto.':s>=Math.ceil(n/2)?'Nada mal.':'A repasar fútbol, crack.';
+ const items=g.key==='ex'?q.qs.map((it,k)=>[it[0],it[1][it[2]]]):g.key==='im'?q.rs.map(it=>[it[0],'Impostor: '+it[1][it[2]]]):g.key==='tr'?q.rs.map((it,k)=>['Jugador '+(k+1),it.name+(r.st[k]&&r.x[k]?` (${r.x[k]} escudos)`:'')]):q.rs.map((it,k)=>['Cara '+(k+1),it[1]]);
+ const txt=`He sacado ${s}/${n} en ${q.name} de Pirlosofía. ¿Me superas? Juega aquí:`;
+ ov(`<h2>${fresh?'¡FIN!':q.name}</h2>${fresh?`<p style="margin:0">${q.name}</p>`:''}<div class="score">${s}/${n}</div><p><b>${msg}</b></p>
+ <div class="bigmedal">${qMedal(q,g)}<div class="tier ${t}" style="font-size:20px;margin-top:4px">${t!=='none'?(fresh?'¡MEDALLA DE '+tierName(t)+'!':tierName(t)):'SIN MEDALLA'}</div></div>
+ <div class="list">${items.map((it,k)=>`<div><span class="lt" style="background:${r.st[k]?'var(--ok)':'var(--bad)'}">${k+1}</span>${esc(it[1])}<br><small class="note">${esc(it[0])}</small></div>`).join('')}</div>
+ <p class="note" style="margin:10px 0 4px">🔒 Este quiz ya está jugado: solo vale el primer intento.</p>
+ <button class="btn" id="hofb2">🏆 Mi Salón de la fama</button> <button class="btn alt" id="mn">Más quizzes</button>
+ <p style="margin:12px 0 0"><b>Reta a un amigo</b></p>${inviteUI(txt,'qinv')}`);
+ $('#mn').onclick=()=>gameMenu(g);$('#hofb2').onclick=hallOfFame;wireInvite(txt,'qinv')}
+function quizHof(){const done=GAMES.flatMap(g=>g.list.filter(q=>(qr(q.id)||{}).done).map(q=>[g,q]));const c={oro:0,plata:0,bronce:0};
+ done.forEach(([g,q])=>{const t=tierQ(qr(q.id).score,g.n(q));if(c[t]!=null)c[t]++});
+ return `<p class="tier" style="color:#c8322b;margin:18px 0 0;text-align:left;font-size:20px">LOS QUIZZES</p><div class="sum"><span>🥇 ${c.oro}</span><span>🥈 ${c.plata}</span><span>🥉 ${c.bronce}</span><span>📋 ${done.length}</span></div>
+ ${done.length?`<div class="pick" style="margin:4px 0">${done.map(([g,q])=>{const r=qr(q.id),n=g.n(q),t=tierQ(r.score,n);return `<div class="rc" style="cursor:default">${qMedal(q,g)}<span><b>${q.name}</b><small>${g.title}</small><br><span class="tier ${t}">${tierName(t)} · ${r.score}/${n}</span><br><small>${fdate(r.date)}</small></span></div>`}).join('')}</div>`:'<p>Todavía no has jugado ningún quiz.</p>'}`}
+$('#home').onclick=()=>{if(S.on)persist();home()};
+
+build(activeRoscos()[0].items);if(pending())resumeScreen();else home();
 </script>
 </body>
 </html>
