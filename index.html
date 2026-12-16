@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>El Rosco de Pirlosofía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e3470;--gold:#d4aa28;--ok:#22a055;--bad:#d03a2e;--pend:#2f5fc4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:#0b1230;color:#fff;font:18px/1.35 "Barlow Condensed",system-ui,sans-serif}
+body{background:radial-gradient(circle at 50% 30%,#1b2c63 0,#0b1230 70%) fixed}
+header{height:50px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--navy);border-bottom:4px solid var(--gold)}
+header h1{margin:0;font:400 clamp(20px,5vw,26px) Anton,Impact,sans-serif;letter-spacing:.4px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:10px 12px 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.stat{display:flex;align-items:center;gap:6px;font:400 22px Anton,sans-serif}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid #fff}
+.clock{font:400 34px/1 Anton,sans-serif;color:var(--gold);background:#0d1636;border:3px solid var(--gold);border-radius:12px;padding:4px 12px;min-width:92px;text-align:center}
+.clock.low{color:#fff;background:var(--bad);animation:beat .5s infinite alternate}
+@keyframes beat{to{transform:scale(1.06)}}
+.ring{position:relative;width:min(92vw,40dvh,420px);aspect-ratio:1;margin:4px auto 8px}
+.ring .face{position:absolute;inset:22%;border-radius:50%;overflow:hidden;background:#c8442c;border:4px solid var(--gold);box-shadow:0 0 0 6px rgba(212,170,40,.18),0 10px 30px rgba(0,0,0,.45)}
+.ring .face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.15) translateY(6%)}
+.L{position:absolute;width:12.5%;aspect-ratio:1;margin:-6.25% 0 0 -6.25%;border-radius:50%;display:grid;place-items:center;font:400 clamp(14px,3.6vw,20px) Anton,sans-serif;color:#fff;background:var(--pend);border:2px solid rgba(255,255,255,.85);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:background .25s,transform .25s}
+.L.ok{background:var(--ok)}.L.bad{background:var(--bad)}
+.L.cur{background:var(--gold);color:#1c2340;transform:scale(1.28);z-index:2;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 22px rgba(212,170,40,.9)}
+.bub{position:absolute;left:50%;top:74%;transform:translate(-50%,0);background:#fff;color:#1c2340;font:italic 800 17px "Barlow Condensed",sans-serif;padding:5px 12px;border-radius:12px;border:2px solid #1c2340;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;z-index:3}
+.bub.on{opacity:1}
+.clue{background:#f7f1e2;color:#1c2340;border:3px solid var(--gold);border-radius:16px;padding:10px 14px 12px;min-height:118px}
+.tag{font:400 18px Anton,sans-serif;letter-spacing:.5px;color:#c8322b}
+.tag b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1c2340;margin-left:4px;font-weight:400}
+.q{font-size:20px;font-weight:600;margin-top:4px}
+.fb{font:400 22px Anton,sans-serif;margin-top:4px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+form{display:flex;gap:8px;margin-top:10px}
+input{flex:1;font:800 20px "Barlow Condensed",sans-serif;padding:10px 12px;border-radius:12px;border:3px solid var(--gold);background:#fff;color:#1c2340;min-height:50px}
+.btn{font:800 19px "Barlow Condensed",sans-serif;min-height:50px;padding:8px 16px;border-radius:12px;border:3px solid #1c2340;background:var(--gold);color:#1c2340;cursor:pointer;box-shadow:0 4px 0 #1c2340}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1c2340}
+.btn.pasa{background:#fff;font:400 22px Bangers,Anton,sans-serif;letter-spacing:1px;color:#c8322b;width:100%;margin-top:8px}
+.btn.alt{background:#fff}
+.ov{position:fixed;inset:0;display:grid;place-items:center;padding:14px;background:rgba(8,12,32,.82);z-index:10}
+.ov[hidden]{display:none}
+.card{width:min(100%,440px);max-height:calc(100dvh - 28px);overflow:auto;background:#f7f1e2;color:#1c2340;border:4px solid var(--gold);border-radius:20px;padding:18px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.card h2{margin:4px 0;font:400 clamp(32px,8vw,42px)/1 Bangers,Anton,sans-serif;letter-spacing:1px;color:#c8322b;text-shadow:2px 2px 0 #1c2340}
+.card .med{width:140px;height:140px;border-radius:50%;display:block;margin:0 auto 6px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.card p{margin:6px 0}
+.card ul{text-align:left;padding-left:20px;margin:8px 0}
+.pick{display:grid;gap:10px;margin:12px 0}
+.rc{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;border:3px solid #1c2340;background:#fff;cursor:pointer;font:inherit;color:#1c2340;box-shadow:0 4px 0 #1c2340}
+.rc .mini-old{flex:none;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--pend) 0 100%);border:3px solid var(--gold);display:grid;place-items:center;font:400 18px Anton,sans-serif;color:#fff}
+.rc b{font:400 22px Anton,sans-serif;display:block}
+.rc small{color:#6b6352;font-weight:700}
+.score{font:400 64px/1 Anton,sans-serif;color:var(--gold);text-shadow:0 4px 0 #1c2340}
+.sum{display:flex;justify-content:center;gap:14px;font:400 20px Anton,sans-serif;margin:6px 0}
+.list{text-align:left;margin:10px 0 4px;font-size:17px;max-height:34dvh;overflow:auto;border-top:2px solid #d6c9a8;padding-top:6px}
+.list div{padding:3px 0;border-bottom:1px dashed #d6c9a8}
+.list .lt{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font:400 13px Anton,sans-serif;margin-right:6px}
+.note{font-size:15px;color:#6b6352}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hof{margin:12px 0;padding:12px;border:3px solid var(--gold);border-radius:14px;background:#fff6d8}
+.hof h3{margin:0;font:400 26px Bangers,Anton,sans-serif;letter-spacing:1px;color:var(--gold);text-shadow:1px 2px 0 #1c2340}
+.hof input{width:100%;text-transform:none}
+.hof img{width:min(100%,240px);border-radius:12px;display:block;margin:10px auto 4px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.follow{display:grid;gap:10px;margin:12px 0}
+.fbtn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px;row-gap:0;padding:6px 12px;line-height:1.15;min-height:54px;border-radius:14px;border:3px solid #1c2340;font:800 21px "Barlow Condensed",sans-serif;color:#fff;text-decoration:none;box-shadow:0 4px 0 #1c2340}
+.fbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #1c2340}
+.fbtn.ig{background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4)}
+.fbtn.tt{background:#111}
+.fbtn.yt{background:#e62117}
+.fbtn small{font-weight:600;opacity:.85}
+.rc.lk{opacity:.7;cursor:not-allowed;box-shadow:0 2px 0 #1c2340}
+.medal{position:relative;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:400 19px Anton,sans-serif;color:#1c2340;border:3px solid #1c2340;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.45);margin-top:10px}
+.medal::before{content:"";position:absolute;top:-14px;left:50%;width:26px;height:16px;transform:translateX(-50%);background:linear-gradient(90deg,#c8322b 0 50%,#1e3470 50%);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);z-index:-1}
+.medal.none{background:#3a4470;color:#fff;font-size:15px}
+.medal.bronce{background:radial-gradient(circle at 35% 30%,#f0b27a,#cd7f32 55%,#8a4f1d)}
+.medal.plata{background:radial-gradient(circle at 35% 30%,#ffffff,#c9ced6 55%,#8d96a1)}
+.medal.oro{background:radial-gradient(circle at 35% 30%,#fff3b0,#f2c230 55%,#b8860b)}
+.medal.diamante{background:radial-gradient(circle at 35% 30%,#ffffff,#9fe9ff 50%,#3aa9d8);animation:shine 1.6s ease-in-out infinite alternate}
+@keyframes shine{to{box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.45),0 0 18px #7fe1ff}}
+.tier{font:400 15px Anton,sans-serif;letter-spacing:.4px}
+.tier.bronce{color:#a0602a}.tier.plata{color:#6b7480}.tier.oro{color:#b8860b}.tier.diamante{color:#1f8fbf}
+.legend{font-size:14px;color:#6b6352;margin:2px 0 0}
+.bigmedal{display:flex;flex-direction:column;align-items:center;margin:10px 0 2px}
+.bigmedal .medal{width:96px;height:96px;font-size:30px}
+.bigmedal .medal::before{top:-20px;width:40px;height:24px}
+</style>
+</head>
+<body>
+<header><h1>El Rosco de Pirlosofía</h1><button class="ib" id="mute" aria-label="Quitar el sonido">🔊</button></header>
+<main>
+  <div class="top">
+    <div class="stat" title="Aciertos"><span class="dot" style="background:var(--ok)"></span><span id="nOk">0</span></div>
+    <div class="clock" id="clock" role="timer" aria-label="Tiempo restante">3:00</div>
+    <div class="stat" title="Fallos"><span id="nBad">0</span><span class="dot" style="background:var(--bad)"></span></div>
+  </div>
+  <div class="ring" id="ring"><div class="face"><img id="face" src="img/pirlo_normal.webp" alt="Pirlosofía"></div><div class="bub" id="bub"></div></div>
+  <section class="clue" id="clue" aria-live="polite"><div class="tag" id="tag"></div><div class="q" id="q"></div><div class="fb" id="fb"></div></section>
+  <form id="f" autocomplete="off"><input id="ans" placeholder="Tu respuesta" aria-label="Tu respuesta" autocapitalize="words" spellcheck="false"><button class="btn" type="submit">OK</button></form>
+  <button class="btn pasa" id="pasa">¡PASA!</button>
+</main>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+<script>
+// t: 'e' = EMPIEZA POR, 'c' = CONTIENE LA. a = respuesta principal; al = otras respuestas válidas
+const ROSCOS=[
+ {id:'w1',week:1,name:'Rosco #1',sub:'Estrellas de hoy y de siempre',items:[
+  ['A','e','Selección que ganó el Mundial de Catar 2022','Argentina',[]],
+  ['B','e','Club de Múnich, el más laureado de la Bundesliga','Bayern',['bayern munich','bayern de munich']],
+  ['C','e','Portugués, máximo goleador de la historia de la Champions','Cristiano',['cristiano ronaldo','cr7']],
+  ['D','e','Club alemán que juega en el Signal Iduna Park','Dortmund',['borussia dortmund','bvb']],
+  ['E','e','Leyenda del Benfica y de Portugal nacida en Mozambique','Eusébio',[]],
+  ['F','e','Club italiano de la ciudad de Florencia','Fiorentina',[]],
+  ['G','e','Delantero francés del Atlético, campeón del mundo en 2018','Griezmann',['antoine griezmann']],
+  ['H','e','Noruego que marcó 36 goles en su primera Premier con el City, un récord','Haaland',['erling haaland']],
+  ['I','e','Club de Milán que viste de azul y negro, los «nerazzurri»','Inter',['internazionale','inter de milan']],
+  ['J','e','Selección que organizó el Mundial 2002 junto a Corea del Sur','Japón',[]],
+  ['L','e','Polaco que marcó 41 goles en una sola Bundesliga, el récord de la competición','Lewandowski',['robert lewandowski']],
+  ['M','e','Argentino que tiene ocho Balones de Oro','Messi',['leo messi','lionel messi']],
+  ['N','e','Brasileño cuyo traspaso del Barça al PSG en 2017 costó 222 millones','Neymar',['neymar jr']],
+  ['Ñ','c','Club de Montevideo, eterno rival de Nacional','Peñarol',[]],
+  ['O','e','Portero esloveno del Atlético de Madrid','Oblak',['jan oblak']],
+  ['P','e','Brasileño, el único futbolista que ha ganado tres Mundiales','Pelé',[]],
+  ['Q','e','Extremo portugués famoso por sus goles de trivela','Quaresma',['ricardo quaresma']],
+  ['R','e','Centrocampista español que ganó el Balón de Oro de 2024','Rodri',['rodrigo hernandez']],
+  ['S','e','Delantero uruguayo que mordió a Chiellini en el Mundial 2014','Suárez',['luis suarez']],
+  ['T','e','Club de Londres conocido como «los Spurs»','Tottenham',['tottenham hotspur']],
+  ['U','e','Selección que ganó el primer Mundial, en 1930','Uruguay',[]],
+  ['V','e','Club apodado «el Submarino Amarillo»','Villarreal',[]],
+  ['X','c','País que organizó los Mundiales de 1970 y 1986','México',[]],
+  ['Y','e','Segundo nombre del extremo del Barça que ganó la Euro 2024 con 17 años','Yamal',['lamine yamal','lamine']],
+  ['Z','e','Club aragonés que juega en La Romareda','Zaragoza',['real zaragoza']],
+ ]},
+ {id:'w2',week:1,name:'Rosco #2 · Leyenda',sub:'Historia del fútbol',items:[
+  ['A','e','Club de Ámsterdam que ganó tres Copas de Europa seguidas (1971, 1972 y 1973)','Ajax',[]],
+  ['B','e','Club de Lisboa que ganó las Copas de Europa de 1961 y 1962','Benfica',[]],
+  ['C','e','Holandés que da nombre a un famoso regate, «el giro»','Cruyff',['johan cruyff','cruijff']],
+  ['D','e','Selección que ganó la Euro 1992 al vencer 2-0 a Alemania en la final','Dinamarca',[]],
+  ['E','e','Club alemán que perdió 7-3 contra el Real Madrid la final de la Copa de Europa de 1960','Eintracht',['eintracht frankfurt','eintracht de frankfurt']],
+  ['F','e','Francés que marcó 13 goles en un solo Mundial, el de Suecia 1958','Fontaine',['just fontaine']],
+  ['G','e','Extremo brasileño apodado «la alegría del pueblo»','Garrincha',[]],
+  ['H','e','Selección de Puskás que perdió la final del Mundial 1954 contra Alemania Federal','Hungría',[]],
+  ['I','e','Sueco que jugó en el Ajax, la Juventus, el Inter, el Barça, el Milan, el PSG y el United','Ibrahimović',['ibra','zlatan','zlatan ibrahimovic']],
+  ['J','e','Brasileño que marcó en todos los partidos del Mundial de 1970','Jairzinho',[]],
+  ['L','e','Club que ganó la Premier de 2016 con Claudio Ranieri','Leicester',['leicester city']],
+  ['M','e','Argentino autor del «gol del siglo» contra Inglaterra en 1986','Maradona',['diego maradona','diego armando maradona']],
+  ['N','e','Club inglés que ganó dos Copas de Europa seguidas (1979 y 1980) con Brian Clough','Nottingham Forest',['nottingham','forest']],
+  ['Ñ','c','Ciudad gallega donde está el estadio de Riazor','A Coruña',['la coruna','coruna']],
+  ['O','e','Inglés del Liverpool que ganó el Balón de Oro en 2001','Owen',['michael owen']],
+  ['P','e','Húngaro del Real Madrid que da nombre al premio de la FIFA al mejor gol del año','Puskás',['ferenc puskas']],
+  ['Q','c','Seleccionador que ganó el Mundial 2010 con España','Del Bosque',['vicente del bosque','bosque']],
+  ['R','e','Brasileño del Barça que ganó el Balón de Oro en 1999','Rivaldo',[]],
+  ['S','e','Portero danés, leyenda del Manchester United campeón de Europa en 1999','Schmeichel',['peter schmeichel']],
+  ['T','e','Capitán de la Roma que jugó toda su carrera en el club','Totti',['francesco totti']],
+  ['U','c','Holandés que ganó el Balón de Oro de 1987 con el Milan','Gullit',['ruud gullit']],
+  ['V','e','Holandés recordado por su gol de volea en la final de la Euro 88','Van Basten',['marco van basten','basten']],
+  ['X','c','Escocés que entrenó al Manchester United de 1986 a 2013','Alex Ferguson',['ferguson','sir alex','sir alex ferguson']],
+  ['Y','e','Portero soviético, el único que ha ganado el Balón de Oro (1963)','Yashin',['lev yashin']],
+  ['Z','e','Brasileño campeón del mundo como jugador (1958 y 1962) y como seleccionador (1970)','Zagallo',['mario zagallo']],
+ ]},
+];
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const KEY='pirlosofia-rosco-v1',TIME=180;
+let rec={};try{rec=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){rec={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}};
+const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const flat=s=>norm(s).replace(/ /g,'');
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function correct(input,item){const u=flat(input);if(!u)return false;const opts=[item[3],...item[4]].map(flat);
+ return opts.some(o=>u===o||(o.length>=6&&lev(u,o)<=1)||(o.length>=9&&lev(u,o)<=2))}
+
+// sonido
+let AC=null,muted=false;try{muted=localStorage.getItem(KEY+'-mute')==='1'}catch(e){}
+const mUI=()=>{$('#mute').textContent=muted?'🔇':'🔊';$('#mute').setAttribute('aria-label',muted?'Activar el sonido':'Quitar el sonido')};mUI();
+$('#mute').onclick=()=>{muted=!muted;mUI();try{localStorage.setItem(KEY+'-mute',muted?'1':'0')}catch(e){}};
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(fr,d,type='sine',v=.2,when=0,slide){const a=ac();if(!a||muted)return;const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const SFX={ok(){tone(880,.15,'triangle',.25);tone(1320,.25,'triangle',.22,.1)},bad(){tone(180,.35,'sawtooth',.16);tone(140,.4,'sawtooth',.12,.08)},pasa(){tone(600,.18,'sine',.15,0,1200)},tick(){tone(1500,.05,'square',.06)},end(){[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.2,i*.12))}};
+
+// rosco
+const ring=$('#ring');let NODES=[];
+function build(items){ring.querySelectorAll('.L').forEach(n=>n.remove());NODES=items.map((it,i)=>{const a=-Math.PI/2+i/items.length*Math.PI*2,n=document.createElement('div');n.className='L';n.textContent=it[0];n.style.left=(50+44*Math.cos(a))+'%';n.style.top=(50+44*Math.sin(a))+'%';n.setAttribute('aria-hidden','true');ring.appendChild(n);return n})}
+const S={r:null,st:[],cur:0,left:TIME,timer:null,busy:false,nOk:0,nBad:0,on:false};
+const FACE={normal:'img/pirlo_normal.webp',ok:'img/pirlo_parada.webp',bad:'img/pirlo_gol.webp'};
+const LINES={ok:['Eso es, crack.','Pura filosofía.','Te lo sabías.','Bien tirado.'],bad:['Uyyy…','Casi, casi.','Esa duele.','Para la próxima.'],pasa:['Luego vuelves.','Pasa, pasa…','Sabia decisión.']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let bubT;function say(t){const b=$('#bub');b.textContent=t;b.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>b.classList.remove('on'),1500)}
+function face(k){$('#face').src=FACE[k]}
+function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paint(){NODES.forEach((n,i)=>{n.className='L'+(S.st[i]==='ok'?' ok':S.st[i]==='bad'?' bad':'')+(i===S.cur&&S.on?' cur':'')});$('#nOk').textContent=S.nOk;$('#nBad').textContent=S.nBad;const c=$('#clock');c.textContent=fmt(S.left);c.classList.toggle('low',S.left<=15&&S.on)}
+function showClue(){const it=S.r.items[S.cur];$('#tag').innerHTML=`${it[1]==='e'?'EMPIEZA POR':'CONTIENE LA'} <b>${it[0]}</b>`;$('#q').textContent=it[2];$('#fb').textContent='';$('#fb').className='fb';$('#ans').value='';paint()}
+function nextPending(from){const n=S.st.length;for(let k=1;k<=n;k++){const i=(from+k)%n;if(S.st[i]==='p')return i}return -1}
+const LAUNCH=Date.UTC(2026,11,16,0,0,0),WEEK=7*864e5; // miércoles 16-12-2026 00:00 (hora canaria)
+const weekOf=t=>Math.max(1,Math.floor((t-LAUNCH)/WEEK)+1);
+const nextBoundary=t=>LAUNCH+weekOf(t)*WEEK;
+function activeRoscos(){const w=weekOf(Date.now());let L=ROSCOS.filter(r=>(r.week||1)===w);if(!L.length){const mx=Math.max(...ROSCOS.filter(r=>(r.week||1)<=w).map(r=>r.week||1));L=ROSCOS.filter(r=>(r.week||1)===mx)}return L}
+const LETTERS=['A','B','C','D','E','F','G','H','I','J','L','M','N','Ñ','O','P','Q','R','S','T','U','V','X','Y','Z'];
+function lockedUntil(id){const u=rec.lock&&rec.lock[id];return u&&u>Date.now()?u:0}
+function leftTxt(u){const ms=u-Date.now(),h=Math.ceil(ms/3600000),d=Math.floor(h/24);return d>=1?`${d} d ${h%24} h`:`${h} h`}
+let lastPersist=0;
+function persist(){if(!S.on||!S.r)return;rec.cur={id:S.r.id,st:S.st,cur:S.cur,left:S.left,nOk:S.nOk,nBad:S.nBad,first:S.first};save();lastPersist=Date.now()}
+function resume(){const c=rec.cur,r=c&&ROSCOS.find(x=>x.id===c.id);if(!r||lockedUntil(r.id)){delete rec.cur;save();return false}
+ S.r=r;S.st=c.st;S.cur=c.cur;S.left=c.left;S.nOk=c.nOk;S.nBad=c.nBad;S.first=c.first;S.busy=false;S.on=true;build(r.items);face('normal');hideOv();
+ if(S.st[S.cur]!=='p'){const n=nextPending(S.cur);if(n<0){finish(false);return true}S.cur=n}
+ showClue();clearInterval(S.timer);S.timer=setInterval(tick,250);say('Seguimos donde lo dejaste.');return true}
+function pending(){const c=rec.cur,r=c&&ROSCOS.find(x=>x.id===c.id);if(!r||lockedUntil(r.id)){if(rec.cur){delete rec.cur;save()}return null}return {c,r}}
+function resumeScreen(){const p=pending();if(!p)return menu();const {c,r}=p;
+ ov(`<img class="med" src="img/medallon.webp" alt="Pirlosofía"><h2>Rosco a medias</h2>
+ <p style="font-size:19px">Tienes el <b>${esc(r.name)}</b> sin terminar: llevas <b style="color:var(--ok)">${c.nOk} aciertos</b> y <b style="color:var(--bad)">${c.nBad} fallos</b>, y te quedan <b>${fmt(c.left)}</b>.</p>
+ <p class="note">La partida sigue contando: no se puede empezar de nuevo.</p>
+ <button class="btn" id="go" style="width:100%;font-size:21px">▶ Seguir jugando</button>
+ <button class="btn alt" id="hofb3" style="width:100%;margin-top:10px">🏆 Pulsa aquí para tu Salón de la fama</button>`);
+ $('#go').onclick=()=>{ac();resume()};$('#hofb3').onclick=hallOfFame}
+function tick(){if(S.on&&!S.busy&&Date.now()-lastPersist>2000)persist();if(!S.on||S.busy)return;S.left-=.25;const s=Math.ceil(S.left);if(S.left<=10&&Math.abs(S.left-s)<.01&&s>0)SFX.tick();paint();if(S.left<=0)finish(true)}
+function start(r){if(lockedUntil(r.id))return menu();if(rec.cur&&rec.cur.id===r.id)return resume();rec.tries=rec.tries||{};rec.tries[r.id]=(rec.tries[r.id]||0)+1;S.first=rec.tries[r.id]===1;save();S.r=r;S.st=r.items.map(()=> 'p');S.cur=0;S.left=TIME;S.nOk=0;S.nBad=0;S.busy=false;S.on=true;build(r.items);face('normal');hideOv();showClue();clearInterval(S.timer);S.timer=setInterval(tick,250);setTimeout(()=>$('#ans').focus({preventScroll:true}),50);say('¿Preparado? Empieza por la A.');persist()}
+function advance(){const n=nextPending(S.cur);if(n<0)return finish(false);S.cur=n;showClue();face('normal');setTimeout(()=>{if(S.on)$('#ans').focus({preventScroll:true})},30)}
+$('#f').addEventListener('submit',e=>{e.preventDefault();if(!S.on||S.busy)return;const v=$('#ans').value;if(!flat(v)){$('#pasa').click();return}
+ ac();const it=S.r.items[S.cur],ok=correct(v,it);S.busy=true;
+ if(ok){S.st[S.cur]='ok';S.nOk++;SFX.ok();face('ok');say(pick(LINES.ok));$('#fb').className='fb ok';$('#fb').textContent='✓ '+it[3]}
+ else{S.st[S.cur]='bad';S.nBad++;SFX.bad();face('bad');say(pick(LINES.bad));$('#fb').className='fb bad';$('#fb').textContent='✗ Era: '+it[3];$('#clue').classList.remove('shake');void $('#clue').offsetWidth;$('#clue').classList.add('shake')}
+ paint();persist();setTimeout(()=>{S.busy=false;advance();persist()},ok?900:1900)});
+$('#pasa').onclick=()=>{if(!S.on||S.busy)return;setTimeout(persist,0);ac();SFX.pasa();say(pick(LINES.pasa));const n=nextPending(S.cur);if(n<0||n===S.cur){$('#fb').className='fb';$('#fb').textContent='Es la última que te queda: ¡a por ella!';return}S.cur=n;showClue();$('#ans').focus({preventScroll:true})};
+
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DL=null;
+const FIMG=new Image();FIMG.src='img/pirlo_parada.webp';
+async function card(r,name,used,noimg){
+ try{await Promise.all([document.fonts.load('80px Anton'),document.fonts.load('80px Bangers'),document.fonts.load('italic 800 40px "Barlow Condensed"')])}catch(e){}
+ if(!FIMG.complete)await new Promise(res=>{FIMG.onload=FIMG.onerror=res});
+ const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),A='Anton, Impact, sans-serif';
+ const g=x.createRadialGradient(W/2,760,60,W/2,760,1100);g.addColorStop(0,'#24397a');g.addColorStop(1,'#0b1230');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.save();x.globalAlpha=.06;x.fillStyle='#fff';for(let i=-H;i<W+H;i+=90){x.beginPath();x.moveTo(i,0);x.lineTo(i+45,0);x.lineTo(i+45-H,H);x.lineTo(i-H,H);x.fill()}x.restore();
+ x.strokeStyle='#d4aa28';x.lineWidth=18;x.strokeRect(36,36,W-72,H-72);x.lineWidth=4;x.strokeRect(70,70,W-140,H-140);
+ x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#d4aa28';x.font=`60px ${A}`;x.fillText('PIRLOSOFÍA',W/2,190);x.fillStyle='#fff';x.font=`84px ${A}`;x.fillText('SALÓN DE LA FAMA',W/2,295);
+ // rosco
+ const cx=W/2,cy=760,R=330;const gl=x.createRadialGradient(cx,cy,R*.5,cx,cy,R*1.35);gl.addColorStop(0,'rgba(212,170,40,.35)');gl.addColorStop(1,'rgba(212,170,40,0)');x.fillStyle=gl;x.fillRect(0,cy-R*1.4,W,R*2.8);
+ x.save();x.beginPath();x.arc(cx,cy,R*.68,0,7);x.fillStyle='#c8442c';x.fill();x.clip();if(FIMG.naturalWidth&&!noimg)x.drawImage(FIMG,cx-R*.8,cy-R*.72,R*1.6,R*1.6);x.restore();
+ x.lineWidth=12;x.strokeStyle='#d4aa28';x.beginPath();x.arc(cx,cy,R*.68,0,7);x.stroke();
+ r.items.forEach((it,i)=>{const a=-Math.PI/2+i/r.items.length*Math.PI*2,px=cx+R*Math.cos(a),py=cy+R*Math.sin(a);x.beginPath();x.arc(px,py,38,0,7);x.fillStyle='#22a055';x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font=`40px ${A}`;x.textBaseline='middle';x.fillText(it[0],px,py+2)});
+ x.textBaseline='alphabetic';
+ x.fillStyle='#d4aa28';x.font=`190px ${A}`;x.lineWidth=14;x.strokeStyle='#0d1636';x.strokeText('25/25',W/2,1300);x.fillText('25/25',W/2,1300);
+ x.fillStyle='#fff';x.font=`92px Bangers, ${A}`;x.fillText('¡ROSCO COMPLETO!',W/2,1410);
+ x.fillStyle='#d9dcef';x.font='italic 800 52px "Barlow Condensed", sans-serif';x.fillText(`${r.name} · a la primera en ${fmt(used)}`,W/2,1490);
+ let fs=110;x.font=`${fs}px ${A}`;while(x.measureText(name).width>W-200&&fs>50){fs-=6;x.font=`${fs}px ${A}`}x.fillStyle='#fff';x.fillText(name,W/2,1630);
+ const d=new Date(r.date||Date.now());x.fillStyle='#d9dcef';x.font='italic 800 44px "Barlow Condensed", sans-serif';x.fillText(`${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`,W/2,1700);
+ x.fillStyle='#d4aa28';x.beginPath();x.roundRect(W/2-300,1740,600,104,52);x.fill();x.fillStyle='#1c2340';x.font=`62px ${A}`;x.fillText('@pirlo.sofia',W/2,1814);
+ try{return c.toDataURL('image/png')}catch(e){if(!noimg)return card(r,name,used,true);throw e}}
+function wireCard(r,used){$('#hb').onclick=async()=>{const raw=($('#hn').value||'').trim().slice(0,20);
+ const name=raw.startsWith('@')?'@'+raw.slice(1).toLowerCase().replace(/[^a-z0-9._]/g,''):(raw.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,'').trim()||'CRACK');
+ rec.name=raw;save();$('#hb').disabled=true;$('#hb').textContent='Creando…';
+ const url=await card(r,name,used);$('#hb').remove();
+ $('#hc').innerHTML=`<img src="${url}" alt="Tarjeta de rosco completo"><button class="btn" id="hs">Compartir</button> ${DL?'<button class="btn alt" id="hd">Guardar imagen</button>':''}<p class="note" id="hst">Si no se guarda, mantén pulsada la imagen.</p>`;
+ const blob=async()=>(await fetch(url)).blob();
+ $('#hs').onclick=async()=>{try{const f=new File([await blob()],`rosco_${r.id}.png`,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'¡Rosco completo en El Rosco de @pirlo.sofia!'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  $('#hst').textContent='Tu móvil no deja compartir desde aquí: mantén pulsada la imagen, guárdala y súbela a tus historias.'};
+ const hd=$('#hd');if(hd)hd.onclick=async()=>{try{const res=await DL.save({filename:`rosco_${r.id}.png`,data:await blob()});$('#hst').textContent=res&&res.status==='saved'?'¡Guardada! Súbela a historias mencionando a @pirlo.sofia.':''}catch(e){const c=e&&e.code;$('#hst').textContent=c==='declined'?'':c==='rate_limited'?'Espera un momento y vuelve a probar.':'No se pudo guardar: mantén pulsada la imagen.';if(c&&c!=='declined'&&c!=='rate_limited')hd.remove()}};
+}}
+
+
+const PAGE_URL=location.origin+location.pathname;
+function inviteUI(text,id){const full=text+' '+PAGE_URL;
+ return `<div class="btns" style="justify-content:center;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><a class="btn" id="${id}wa" href="https://wa.me/?text=${encodeURIComponent(full)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;background:#25d366;color:#fff;border-color:#1c2340">WhatsApp</a><button class="btn alt" id="${id}sh">Otras apps</button><button class="btn alt" id="${id}cp">Copiar enlace</button></div><p class="note" id="${id}st"></p>`}
+function wireInvite(text,id){const full=text+' '+PAGE_URL,st=document.getElementById(id+'st');
+ const copy=async()=>{try{await navigator.clipboard.writeText(full);st.textContent='Enlace copiado.'}catch(e){st.textContent=full}};
+ document.getElementById(id+'sh').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'El Rosco de Pirlosofía',text,url:PAGE_URL});return}}catch(e){if(e&&e.name==='AbortError')return}copy()};
+ document.getElementById(id+'cp').onclick=copy}
+
+
+function tierOf(id){const b=rec[id];if(b==null)return null;return b>=25?'oro':b===24?'plata':b===23?'bronce':'none'}
+function tierName(t){return t==='oro'?'ORO':t==='plata'?'PLATA':t==='bronce'?'BRONCE':'SIN MEDALLA'}
+function nextGoal(id){const b=rec[id]||0;if(b>=25)return 'Medalla de oro: ¡rosco perfecto!';
+ const g=b<23?[23,'BRONCE','máximo 2 fallos']:b<24?[24,'PLATA','máximo 1 fallo']:[25,'ORO','ningún fallo'];return `Siguiente: ${g[1]} (${g[2]})`}
+function golds(){return activeRoscos().filter(r=>tierOf(r.id)==='oro').length}
+function diamondHTML(){const g=golds(),n=activeRoscos().length,on=g===n;
+ return `<div class="rc" style="cursor:default;${on?'':'opacity:.85'}"><span class="medal ${on?'diamante':'none'}" aria-hidden="true">${on?'💎':g+'/'+n}</span><span><b>${on?'¡DIAMANTE!':'Medalla de diamante'}</b><small>${on?'Tienes el oro en todos los roscos. Eres leyenda.':'Consigue el oro en los '+n+' roscos de esta semana ('+g+' de '+n+')'}</small></span></div>`}
+function medalHTML(id){const t=tierOf(id),b=rec[id];return `<span class="medal ${t||'none'}" aria-hidden="true">${t==='oro'?'🏆':b!=null?b:'A-Z'}</span>`}
+
+// pantallas
+function ov(html){$('#card').innerHTML=html;$('#ov').hidden=false;const b=$('#card').querySelector('button');if(b)b.focus({preventScroll:true})}
+function hideOv(){$('#ov').hidden=true}
+
+
+const fdate=t=>{const d=new Date(t);return `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`};
+function hallOfFame(){S.on=false;clearInterval(S.timer);
+ const T=rec.trophies||{},ids=Object.keys(T),D=rec.diamonds||{};
+ const cnt={oro:0,plata:0,bronce:0};ids.forEach(id=>{const t=tierOf(id);if(cnt[t]!=null)cnt[t]++});
+ const perf=ids.filter(id=>T[id].perfect),nd=Object.keys(D).length;
+ const weeks=[...new Set(ids.map(id=>T[id].week||1))].sort((a,b)=>b-a);
+ const row=id=>{const t=T[id],tr=tierOf(id);return `<div class="rc" style="cursor:default">${medalHTML(id)}<span><b>${esc(t.name)}</b><small>${esc(t.sub||'')}</small><br><span class="tier ${tr}">${tierName(tr)} · ${t.best}/25</span><br><small>${fdate(t.date)}</small>${t.perfect?`<br><button class="btn" data-card="${id}" style="min-height:40px;padding:4px 12px;font-size:16px;margin-top:6px">⭐ Ver mi tarjeta</button>`:''}</span></div>`};
+ ov(`<h2>🏆 Tu Salón de la fama</h2>
+ <div class="sum" style="flex-wrap:wrap"><span>💎 ${nd}</span><span>🥇 ${cnt.oro}</span><span>🥈 ${cnt.plata}</span><span>🥉 ${cnt.bronce}</span><span>⭐ ${perf.length}</span></div>
+ <p class="legend">💎 Diamantes · 🥇 Oros · 🥈 Platas · 🥉 Bronces · ⭐ Roscos completos a la primera</p>
+ ${ids.length?weeks.map(w=>`<p class="tier" style="color:#c8322b;margin:14px 0 4px;text-align:left">SEMANA ${w}${D[w]?' · 💎 DIAMANTE':''}</p><div class="pick" style="margin:4px 0">${ids.filter(id=>(T[id].week||1)===w).map(row).join('')}</div>`).join('')
+  :'<p style="margin:14px 0">Todavía no tienes trofeos. ¡Juega tu primer rosco y empieza tu colección!</p>'}
+ <div id="hofcard"></div>
+ <p class="note">Tus trofeos se guardan en este móvil y este navegador.</p>
+ <button class="btn" id="back">Volver a los roscos</button>`);
+ $('#back').onclick=menu;
+ $('#card').querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const id=b.dataset.card,t=T[id];
+  $('#hofcard').innerHTML=`<div class="hof"><h3>⭐ ${esc(t.name)} ⭐</h3><input id="hn" placeholder="@tuusuario" aria-label="Tu nombre o usuario" maxlength="20" autocapitalize="none" value="${esc(rec.name||'')}"><button class="btn" id="hb" style="margin-top:8px">Crear mi tarjeta</button><div id="hc"></div></div>`;
+  wireCard({id,name:t.name,items:LETTERS.map(l=>[l]),date:t.pdate||t.date},t.used||0);$('#hofcard').scrollIntoView({behavior:'smooth'})})}
+function menu(){S.on=false;clearInterval(S.timer);
+ ov(`<img class="med" src="img/medallon.webp" alt="Pirlosofía"><h2>El Rosco de Pirlosofía</h2>
+ <ul><li>Una definición por letra: un futbolista o un club que <b>empieza por</b> esa letra (o la <b>contiene</b>).</li><li>Escribe la respuesta y pulsa OK. Si no la sabes, <b>¡PASA!</b> y vuelves a ella en la siguiente vuelta.</li><li>Cada rosco se juega <b>una sola vez</b>. ¡Cada miércoles hay roscos nuevos!</li><li>Tienes <b>3 minutos</b>. Se aceptan nombres sin tildes y pequeñas erratas.</li></ul>
+ <p class="tier" style="color:#c8322b;margin:4px 0 0">SEMANA ${weekOf(Date.now())} · roscos nuevos en ${leftTxt(nextBoundary(Date.now()))}</p>
+ <div class="pick">${activeRoscos().map(r=>{const b=rec[r.id],t=tierOf(r.id);const lk=lockedUntil(r.id);return `<button class="rc${lk?' lk':''}" data-id="${r.id}" ${lk?'disabled':''}>${medalHTML(r.id)}<span><b>${r.name}</b><small>${r.sub}</small><br>${lk?`<span class="tier" style="color:#c8322b">🔒 Jugado · roscos nuevos en ${leftTxt(lk)}</span><br>`:''}${rec.cur&&rec.cur.id===r.id?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span><br>':''}${t?`<span class="tier ${t}">${tierName(t)}${b!=null?' · '+b+'/25':''}</span><br><small>${nextGoal(r.id)}</small>`:'<small>Sin jugar · ¡a por la medalla!</small>'}</span></button>`}).join('')}</div>
+ ${diamondHTML()}
+ <p class="legend">🥇 Oro: las 25 · 🥈 Plata: 1 fallo · 🥉 Bronce: 2 fallos · 💎 Diamante: oro en los dos</p>
+ <button class="btn" id="hofbtn" style="width:100%;margin:10px 0 6px;font-size:21px">🏆 Pulsa aquí para tu Salón de la fama</button>
+ <p class="note">Contenido de aficionado, gratuito y no oficial.</p>`);
+ $('#hofbtn').onclick=hallOfFame;
+ $('#card').querySelectorAll('.rc[data-id]').forEach(b=>b.onclick=()=>{ac();start(ROSCOS.find(r=>r.id===b.dataset.id))})}
+function finish(timeout){if(!S.on)return;S.on=false;clearInterval(S.timer);paint();SFX.end();rec.lock=rec.lock||{};rec.lock[S.r.id]=nextBoundary(Date.now());delete rec.cur;save();
+ const r=S.r,ok=S.nOk,used=TIME-Math.max(0,S.left),prev=rec[r.id],before=tierOf(r.id),gBefore=golds(),nb=prev==null||ok>prev;if(nb){rec[r.id]=ok}save();const after=tierOf(r.id),up=after&&after!=='none'&&after!==before;
+ rec.trophies=rec.trophies||{};const T=rec.trophies[r.id]||{name:r.name,sub:r.sub,week:r.week||1,date:Date.now()};T.best=rec[r.id];if(nb)T.date=Date.now();if(ok===25&&S.first){T.perfect=true;T.used=used;T.pdate=Date.now()}rec.trophies[r.id]=T;
+ const wk=r.week||1;if(activeRoscos().every(x=>tierOf(x.id)==='oro')){rec.diamonds=rec.diamonds||{};if(!rec.diamonds[wk])rec.diamonds[wk]=Date.now()}save();
+ const sin=S.st.filter(x=>x==='p').length;
+ const msg=ok===25?'¡ROSCO COMPLETO! Eres un pirlosófico del balón.':ok>=20?'Nivel leyenda.':ok>=14?'Muy buen rosco.':ok>=8?'No está mal. ¡Revancha!':'A repasar las leyendas.';
+ const col={ok:'var(--ok)',bad:'var(--bad)',p:'#8a8fa8'};
+ const txt=`He acertado ${ok}/25 en el ${r.name} de Pirlosofía. ¿Me superas? Juega aquí:`;
+ ov(`<h2>${timeout?'¡TIEMPO!':'¡FIN DEL ROSCO!'}</h2><div class="score">${ok}/25</div><p><b>${msg}</b></p>
+ <div class="sum"><span style="color:var(--ok)">✓ ${ok}</span><span style="color:var(--bad)">✗ ${S.nBad}</span><span style="color:#8a8fa8">— ${sin}</span></div>
+ <div class="bigmedal">${medalHTML(r.id)}<div class="tier ${after}" style="font-size:20px;margin-top:4px">${up?'¡NUEVA MEDALLA: '+tierName(after)+'!':tierName(after)}</div><small class="note">${nextGoal(r.id)}</small>${golds()===activeRoscos().length&&gBefore<activeRoscos().length?'<div class="bigmedal"><span class="medal diamante">💎</span><div class="tier diamante" style="font-size:22px;margin-top:4px">¡MEDALLA DE DIAMANTE!</div><small class="note">Oro en todos los roscos</small></div>':''}</div>
+ <p class="note">${nb?'¡Nuevo récord!':'Tu récord: '+prev+'/25'}</p>
+ ${ok===25?(S.first?`<div class="hof"><h3>⭐ SALÓN DE LA FAMA ⭐</h3><p>Rosco completo a la primera en <b>${fmt(used)}</b>. Crea tu tarjeta, súbela a historias mencionando a <b>@pirlo.sofia</b> y saldrás en las destacadas del canal.</p>
+  <input id="hn" placeholder="@tuusuario" aria-label="Tu nombre o usuario" maxlength="20" autocapitalize="none" value="${esc(rec.name||'')}"><button class="btn" id="hb" style="margin-top:8px">Crear mi tarjeta</button><div id="hc"></div></div>`
+  :`<p class="note"><b>Rosco completo.</b> Para el Salón de la fama solo cuenta el primer intento.</p>`):''}
+ <div class="list">${r.items.map((it,i)=>`<div><span class="lt" style="background:${col[S.st[i]]}">${it[0]}</span>${it[3]}</div>`).join('')}</div>
+ <p class="note" style="margin:10px 0 4px">🔒 Ya has jugado este rosco. <b>Roscos nuevos en ${leftTxt(rec.lock[r.id])}</b>.</p><button class="btn" id="hofb2">🏆 Mi Salón de la fama</button> <button class="btn alt" id="mn">Otro rosco</button>
+ <p style="margin:12px 0 0"><b>Reta a un amigo</b></p>${inviteUI(txt,'inv')}`);
+ $('#mn').onclick=menu;$('#hofb2').onclick=hallOfFame;if(ok===25&&S.first)wireCard(r,used);
+ wireInvite(txt,'inv');}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.on){S.busy=true;ov(`<h2>PAUSA</h2><p>El reloj está parado.</p><button class="btn" id="go">Seguir</button>`);$('#go').onclick=()=>{hideOv();S.busy=false;$('#ans').focus({preventScroll:true})}}});
+(function(){rec.trophies=rec.trophies||{};ROSCOS.forEach(r=>{if(rec[r.id]!=null&&!rec.trophies[r.id])rec.trophies[r.id]={name:r.name,sub:r.sub,week:r.week||1,best:rec[r.id],date:Date.now()}});save()})();
+build(activeRoscos()[0].items);if(pending())resumeScreen();else menu();
+</script>
+</body>
+</html>
