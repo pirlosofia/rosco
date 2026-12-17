@@ -159,6 +159,31 @@ input{flex:1;font:800 20px "Barlow Condensed",sans-serif;padding:10px 12px;borde
 .cdots i.on{background:var(--gold);width:24px;border-radius:6px}
 body.menu main{display:none}
 body.menu .ov{background:transparent}
+.silw{position:relative;width:min(50%,190px);margin:2px auto;aspect-ratio:440/540}
+.silw img{width:100%;height:100%;object-fit:contain;display:block}
+.qmark{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-8deg);font:400 96px/1 Bangers,Anton,sans-serif;color:var(--gold);-webkit-text-stroke:4px #1c2340;text-shadow:4px 4px 0 #1c2340;animation:bob 2s ease-in-out infinite}
+.silw.rev img{animation:rev .7s ease-out}
+@keyframes rev{0%{filter:brightness(0) drop-shadow(0 0 0 #fff);transform:scale(.9)}60%{filter:brightness(2.2)}100%{filter:none;transform:none}}
+.soy{font:400 32px/1 Bangers,Anton,sans-serif;letter-spacing:1px;color:#1c2340;background:var(--gold);border:4px solid #1c2340;border-radius:12px;padding:8px 10px 6px;margin:6px auto;transform:rotate(-3deg);display:inline-block;animation:pop .4s}
+.clues{max-height:210px;overflow:auto;text-align:left;margin-top:6px}
+.cl{display:flex;gap:8px;align-items:flex-start;background:#fff;border:2px solid #1c2340;border-radius:12px;padding:6px 10px;margin-top:6px;font-size:17px;line-height:1.25}
+.cl span{flex:none;width:24px;height:24px;border-radius:50%;background:#5c3478;color:#fff;display:grid;place-items:center;font:400 14px Anton,sans-serif}
+.cl.new{background:#fff3c4;animation:pop .35s}
+.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.teamh{margin:2px 0 6px}.teamh b{display:block;font:400 24px/1 Anton,sans-serif;letter-spacing:.3px}.teamh small{color:#6b6352;font-weight:800}
+.pitch{position:relative;aspect-ratio:3/3.6;border-radius:14px;border:3px solid #1c2340;overflow:hidden;
+ background:repeating-linear-gradient(0deg,#2f8a46 0 9%,#3a9a52 9% 18%);box-shadow:inset 0 0 0 6px rgba(255,255,255,.12)}
+.pitch::before{content:"";position:absolute;inset:4%;border:2px solid rgba(255,255,255,.7);border-radius:4px;background:
+ linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)) 50% 0/36% 2px no-repeat,
+ radial-gradient(circle at 50% 0,transparent 14%,rgba(255,255,255,.7) 14.3%,transparent 15%)}
+.pitch::after{content:"";position:absolute;left:30%;right:30%;bottom:4%;height:14%;border:2px solid rgba(255,255,255,.7);border-bottom:0}
+.pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:25%;z-index:1}
+.pl i{width:30px;height:30px;border-radius:50%;background:var(--k);border:3px solid var(--k2);box-shadow:0 0 0 2px #1c2340,0 3px 0 2px rgba(0,0,0,.3);display:grid;place-items:center;font:400 18px/1 Anton,sans-serif;font-style:normal;color:#fff;text-shadow:1px 1px 0 #1c2340}
+.pl span{margin-top:3px;background:rgba(28,35,64,.88);color:#fff;font:400 12px/1.1 Anton,sans-serif;letter-spacing:.2px;padding:2px 5px;border-radius:5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pl.hid{cursor:pointer}.pl.hid i{background:var(--gold);color:#1c2340;text-shadow:none;animation:bob 1.6s ease-in-out infinite}
+.pl.hid span{background:var(--gold);color:#1c2340}
+.pl.sel i{box-shadow:0 0 0 3px #fff,0 0 0 7px #c8322b;transform:scale(1.2)}.pl.sel span{background:#c8322b;color:#fff}
+.pl.okk i,.pl.okk span{background:var(--ok);color:#fff;animation:none}.pl.badd i,.pl.badd span{background:var(--bad);color:#fff;animation:none}
 </style>
 </head>
 <body>
@@ -308,6 +333,20 @@ const SABES=[
   ['s2_gattuso','Gattuso',['gennaro gattuso','rino gattuso']],['s2_emerson','Emerson',['emerson ferreira']],
   ['s2_nakata','Nakata',['hidetoshi nakata']],['s2_tudor','Tudor',['igor tudor']]]},
 ];
+const QUIENSOY=[
+ {id:'qs1',name:'¿Quién soy? #1',sub:'Bilbao, Castellón y dos finales',e:'mendieta',ans:'Gaizka Mendieta',al:['mendieta','gaizka mendieta'],cl:[
+  'Nací en Bilbao, pero empecé a jugar en el Castellón.','Perdí dos finales de Champions seguidas, la del 2000 y la del 2001.','En 2001 fui uno de los fichajes más caros de la historia.','En la Lazio jugué 20 partidos de liga… y no marqué ni un gol.','Era el capitán de aquel Valencia… y en una final le metí un penalti a Kahn.']},
+ {id:'qs2',name:'¿Quién soy? #2',sub:'San Sebastián, Mallorca y Francia 98',e:'campo',ans:'Iván Campo',al:['ivan campo','campo','el pelos'],cl:[
+  'Nací en San Sebastián y empecé en el Alavés, en Segunda B.','Con el Mallorca acabé quinto en Liga, debuté con la Selección contra Suecia y jugué el Mundial de Francia 98.','Fui titular en la final de la Octava: el 3-0 del Madrid al Valencia… mi antiguo equipo.','Dejé el Madrid por Inglaterra y compartí vestuario con Okocha, Djorkaeff e Hierro.','Mi melena rizada era inconfundible. Me llamaban El Pelos.']},
+ {id:'qs3',name:'¿Quién soy? #3',sub:'Lepanto, Gramenet y un debut en Málaga',e:'oleguer',ans:'Oleguer',al:['oleguer presas','oleguer'],cl:[
+  'Empecé en el Lepanto, un club modesto de mi ciudad… y de ahí pasé a la Gramenet.','Debuté con el Barça en enero de 2003, en Málaga: Van Gaal me sacó en el minuto 13 por la lesión de Gerard.','Con Rijkaard me hice fijo… y mi único gol con el Barça lo marqué otra vez en Málaga.','En 2008 me fui al Ajax de Van Basten.','Fui titular en la final de París 2006… y me sustituyó Belletti, que marcó el gol que le dio la Champions al Barça.']},
+ {id:'qs4',name:'¿Quién soy? #4',sub:'Riazor, un pasaporte y el Inter',e:'recoba',ans:'Recoba',al:['alvaro recoba','chino recoba','el chino recoba','el chino'],cl:[
+  'Debuté con mi selección en Riazor, contra España… sustituyendo a una leyenda.','Me cedieron a un equipo que peleaba por no bajar en Italia. Metí 11 goles y nos salvamos.','En 2001 me sancionaron un año por un pasaporte falso.','Llegué a ser uno de los futbolistas mejor pagados del mundo.','Debuté en el Inter el mismo día que Ronaldo… y le robé el protagonismo.']},
+ {id:'qs5',name:'¿Quién soy? #5',sub:'Un nombre heredado y la lambreta',e:'djalminha',ans:'Djalminha',al:['djalminha','yalminha','djalmina','yalmina','djalminia'],cl:[
+  'Llevo el nombre de mi padre, también futbolista.','En 1996 fui el mejor del campeonato brasileño.','En 1997 gané la Copa América y me vine a España.','Me hice famoso por la lambreta.','Campeón de Liga con el Dépor… y sin Mundial 2002: Scolari llamó a Kaká.']},
+];
+
+const ONCES=[{"id": "on1", "name": "Completa el once #1", "sub": "El Barça de Roma, el Madrid de la Novena y la Portugal de 2016", "ts": [{"lv": "FÁCIL", "t": "EL BARÇA DE ROMA", "s": "CHAMPIONS 2009", "c": "#004d98", "c2": "#a50044", "xi": [["HENRY", 0.213, 0.1], ["ETO'O", 0.5, 0.08], ["MESSI", 0.787, 0.1], ["INIESTA", 0.231, 0.36], ["BUSQUETS", 0.5, 0.42], ["XAVI", 0.769, 0.36], ["SYLVINHO", 0.157, 0.67], ["PIQUÉ", 0.38, 0.69], ["TOURÉ", 0.62, 0.69], ["PUYOL", 0.843, 0.67], ["VALDÉS", 0.5, 0.9]], "h": ["HENRY", "XAVI"], "al": {"HENRY": ["thierry henry"], "XAVI": ["xavi hernandez"]}, "d": {"HENRY": "HENRY", "XAVI": "XAVI"}}, {"lv": "MEDIO", "t": "EL MADRID DE LA NOVENA", "s": "CHAMPIONS 2002 · GLASGOW", "c": "#f8f6f0", "c2": "#6e3c8c", "xi": [["RAÚL", 0.37, 0.09], ["MORIENTES", 0.63, 0.09], ["SOLARI", 0.157, 0.37], ["ZIDANE", 0.38, 0.36], ["MAKELELE", 0.62, 0.4], ["FIGO", 0.843, 0.37], ["R. CARLOS", 0.157, 0.67], ["HELGUERA", 0.38, 0.69], ["HIERRO", 0.62, 0.69], ["SALGADO", 0.843, 0.67], ["CÉSAR", 0.5, 0.9]], "h": ["SOLARI", "HELGUERA"], "al": {"SOLARI": ["santiago solari"], "HELGUERA": ["ivan helguera"]}, "d": {"SOLARI": "SOLARI", "HELGUERA": "HELGUERA"}}, {"lv": "LEYENDA", "t": "LA PORTUGAL CAMPEONA", "s": "EUROCOPA 2016", "c": "#c8102e", "c2": "#006e28", "xi": [["CRISTIANO", 0.37, 0.08], ["NANI", 0.63, 0.08], ["JOÃO MÁRIO", 0.5, 0.26], ["ADRIEN SILVA", 0.204, 0.42], ["RENATO", 0.796, 0.42], ["W. CARVALHO", 0.5, 0.53], ["GUERREIRO", 0.157, 0.69], ["JOSÉ FONTE", 0.38, 0.71], ["PEPE", 0.62, 0.71], ["CÉDRIC", 0.843, 0.69], ["RUI PATRÍCIO", 0.5, 0.91]], "h": ["ADRIEN SILVA", "JOSÉ FONTE"], "al": {"ADRIEN SILVA": ["adrien"], "JOSÉ FONTE": ["fonte"]}, "d": {"ADRIEN SILVA": "ADRIEN SILVA", "JOSÉ FONTE": "JOSÉ FONTE"}}]}, {"id": "on2", "name": "Completa el once #2", "sub": "Mundial 2002: Brasil, España y la Italia del gol de oro", "ts": [{"lv": "FÁCIL", "t": "BRASIL EN LA FINAL", "s": "MUNDIAL 2002 · CONTRA ALEMANIA", "c": "#fcd614", "c2": "#008c46", "xi": [["RONALDO", 0.5, 0.08], ["RONALDINHO", 0.306, 0.23], ["RIVALDO", 0.694, 0.23], ["R. CARLOS", 0.157, 0.43], ["KLÉBERSON", 0.38, 0.47], ["GILBERTO", 0.62, 0.47], ["CAFU", 0.843, 0.43], ["ROQUE JR.", 0.25, 0.695], ["EDMÍLSON", 0.5, 0.71], ["LÚCIO", 0.75, 0.695], ["MARCOS", 0.5, 0.91]], "h": ["RONALDINHO", "KLÉBERSON"], "al": {"RONALDINHO": ["ronaldinho gaucho"], "KLÉBERSON": ["kleberson"]}, "d": {"RONALDINHO": "RONALDINHO", "KLÉBERSON": "KLÉBERSON"}}, {"lv": "MEDIO", "t": "ESPAÑA CONTRA COREA", "s": "CUARTOS · MUNDIAL 2002", "c": "#c8102e", "c2": "#14286e", "xi": [["MORIENTES", 0.5, 0.08], ["DE PEDRO", 0.167, 0.26], ["VALERÓN", 0.5, 0.27], ["JOAQUÍN", 0.833, 0.26], ["HELGUERA", 0.352, 0.46], ["BARAJA", 0.648, 0.46], ["ROMERO", 0.157, 0.67], ["NADAL", 0.38, 0.69], ["HIERRO", 0.62, 0.69], ["PUYOL", 0.843, 0.67], ["CASILLAS", 0.5, 0.9]], "h": ["DE PEDRO", "VALERÓN"], "al": {"DE PEDRO": ["javier de pedro", "depedro"], "VALERÓN": ["juan carlos valeron"]}, "d": {"DE PEDRO": "DE PEDRO", "VALERÓN": "VALERÓN"}}, {"lv": "LEYENDA", "t": "ITALIA CONTRA COREA", "s": "OCTAVOS · EL GOL DE ORO", "c": "#1e50aa", "c2": "#f8f6f0", "xi": [["VIERI", 0.37, 0.08], ["DEL PIERO", 0.63, 0.08], ["TOTTI", 0.5, 0.26], ["COCO", 0.157, 0.43], ["ZANETTI", 0.38, 0.47], ["TOMMASI", 0.62, 0.47], ["ZAMBROTTA", 0.843, 0.43], ["IULIANO", 0.25, 0.695], ["MALDINI", 0.5, 0.71], ["PANUCCI", 0.75, 0.695], ["BUFFON", 0.5, 0.91]], "h": ["COCO", "TOMMASI"], "al": {"COCO": ["francesco coco"], "TOMMASI": ["damiano tommasi"]}, "d": {"COCO": "COCO", "TOMMASI": "TOMMASI"}}]}, {"id": "on3", "name": "Completa el once #3", "sub": "Mundial 2006: Italia, España y Alemania", "ts": [{"lv": "FÁCIL", "t": "ITALIA EN LA FINAL", "s": "MUNDIAL 2006 · CONTRA FRANCIA", "c": "#1e50aa", "c2": "#f8f6f0", "xi": [["TONI", 0.5, 0.08], ["TOTTI", 0.5, 0.26], ["PERROTTA", 0.157, 0.43], ["PIRLO", 0.38, 0.47], ["GATTUSO", 0.62, 0.47], ["CAMORANESI", 0.843, 0.43], ["GROSSO", 0.157, 0.67], ["MATERAZZI", 0.38, 0.705], ["CANNAVARO", 0.62, 0.705], ["ZAMBROTTA", 0.843, 0.67], ["BUFFON", 0.5, 0.91]], "h": ["GROSSO", "MATERAZZI"], "al": {"GROSSO": ["fabio grosso"], "MATERAZZI": ["marco materazzi"]}, "d": {"GROSSO": "GROSSO", "MATERAZZI": "MATERAZZI"}}, {"lv": "MEDIO", "t": "ESPAÑA CONTRA FRANCIA", "s": "OCTAVOS · MUNDIAL 2006", "c": "#c8102e", "c2": "#14286e", "xi": [["TORRES", 0.37, 0.08], ["VILLA", 0.63, 0.08], ["RAÚL", 0.5, 0.26], ["FÀBREGAS", 0.213, 0.44], ["XABI ALONSO", 0.5, 0.475], ["XAVI", 0.787, 0.44], ["PERNÍA", 0.157, 0.67], ["PUYOL", 0.38, 0.705], ["PABLO IBÁÑEZ", 0.62, 0.705], ["S. RAMOS", 0.843, 0.67], ["CASILLAS", 0.5, 0.91]], "h": ["PERNÍA", "PABLO IBÁÑEZ"], "al": {"PERNÍA": ["mariano pernia"], "PABLO IBÁÑEZ": ["ibanez", "ibañez"]}, "d": {"PERNÍA": "PERNÍA", "PABLO IBÁÑEZ": "PABLO IBÁÑEZ"}}, {"lv": "LEYENDA", "t": "ALEMANIA CONTRA ITALIA", "s": "SEMIFINALES · MUNDIAL 2006", "c": "#f8f8f4", "c2": "#1a1714", "xi": [["KLOSE", 0.37, 0.08], ["PODOLSKI", 0.63, 0.08], ["BOROWSKI", 0.157, 0.43], ["BALLACK", 0.38, 0.47], ["KEHL", 0.62, 0.47], ["SCHNEIDER", 0.843, 0.43], ["LAHM", 0.157, 0.67], ["METZELDER", 0.38, 0.705], ["MERTESACKER", 0.62, 0.705], ["FRIEDRICH", 0.843, 0.67], ["LEHMANN", 0.5, 0.91]], "h": ["SCHNEIDER", "METZELDER"], "al": {"SCHNEIDER": ["bernd schneider"], "METZELDER": ["christoph metzelder"]}, "d": {"SCHNEIDER": "SCHNEIDER", "METZELDER": "METZELDER"}}]}, {"id": "on4", "name": "Completa el once #4", "sub": "Noches de Champions: Estambul, el Camp Nou 99 y el Oporto", "ts": [{"lv": "FÁCIL", "t": "LIVERPOOL", "s": "FINAL DE ESTAMBUL 2005  vs MILAN", "c": "#c81824", "c2": "#f0f0f0", "xi": [["BAROS", 0.66, 0.178], ["KEWELL", 0.36, 0.252], ["RIISE", 0.18, 0.436], ["GERRARD", 0.5, 0.39], ["LUIS GARCÍA", 0.82, 0.436], ["XABI ALONSO", 0.5, 0.546], ["TRAORÉ", 0.17, 0.693], ["HYYPIÄ", 0.38, 0.73], ["CARRAGHER", 0.62, 0.73], ["FINNAN", 0.83, 0.693], ["DUDEK", 0.5, 0.868]], "h": ["BAROS", "XABI ALONSO"], "al": {"BAROS": ["milan baros"], "XABI ALONSO": ["xabi", "alonso"]}, "d": {"BAROS": "BAROS", "XABI ALONSO": "XABI ALONSO"}}, {"lv": "MEDIO", "t": "MANCHESTER UNITED", "s": "FINAL DEL CAMP NOU 1999  vs BAYERN", "c": "#ce141e", "c2": "#f0f0f0", "xi": [["YORKE", 0.36, 0.178], ["COLE", 0.64, 0.178], ["BLOMQVIST", 0.15, 0.426], ["BUTT", 0.38, 0.445], ["BECKHAM", 0.62, 0.445], ["GIGGS", 0.85, 0.426], ["IRWIN", 0.15, 0.693], ["JOHNSEN", 0.38, 0.73], ["STAM", 0.62, 0.73], ["G. NEVILLE", 0.85, 0.693], ["SCHMEICHEL", 0.5, 0.868]], "h": ["BECKHAM", "STAM"], "al": {"BECKHAM": ["david beckham"], "STAM": ["jaap stam"]}, "d": {"BECKHAM": "BECKHAM", "STAM": "STAM"}}, {"lv": "LEYENDA", "t": "OPORTO", "s": "FINAL DE GELSENKIRCHEN 2004  vs MÓNACO", "c": "#f8f8f4", "c2": "#1446a0", "xi": [["C. ALBERTO", 0.36, 0.169], ["DERLEI", 0.64, 0.169], ["DECO", 0.5, 0.316], ["MANICHE", 0.22, 0.472], ["COSTINHA", 0.5, 0.509], ["PEDRO MENDES", 0.78, 0.472], ["NUNO VALENTE", 0.17, 0.702], ["R. CARVALHO", 0.38, 0.739], ["JORGE COSTA", 0.62, 0.739], ["P. FERREIRA", 0.83, 0.702], ["VÍTOR BAÍA", 0.5, 0.868]], "h": ["DERLEI", "P. FERREIRA"], "al": {"DERLEI": ["vanderlei"], "P. FERREIRA": ["paulo ferreira", "ferreira"]}, "d": {"DERLEI": "DERLEI", "P. FERREIRA": "PAULO FERREIRA"}}]}, {"id": "on5", "name": "Completa el once #5", "sub": "Mundial 2010: España, Inglaterra y Brasil", "ts": [{"lv": "FÁCIL", "t": "ESPAÑA", "s": "FINAL DEL MUNDIAL 2010  vs HOLANDA", "c": "#1c265c", "c2": "#c81824", "xi": [["VILLA", 0.5, 0.169], ["INIESTA", 0.18, 0.334], ["XAVI", 0.5, 0.325], ["PEDRO", 0.82, 0.334], ["BUSQUETS", 0.38, 0.518], ["XABI ALONSO", 0.62, 0.518], ["CAPDEVILA", 0.17, 0.702], ["PUYOL", 0.38, 0.739], ["PIQUÉ", 0.62, 0.739], ["S. RAMOS", 0.83, 0.702], ["CASILLAS", 0.5, 0.868]], "h": ["PEDRO", "CAPDEVILA"], "al": {"PEDRO": ["pedro rodriguez"], "CAPDEVILA": ["joan capdevila"]}, "d": {"PEDRO": "PEDRO", "CAPDEVILA": "CAPDEVILA"}}, {"lv": "MEDIO", "t": "INGLATERRA", "s": "OCTAVOS 2010  ·  1-4 vs ALEMANIA", "c": "#f8f8f4", "c2": "#182250", "xi": [["DEFOE", 0.36, 0.178], ["ROONEY", 0.64, 0.178], ["GERRARD", 0.15, 0.426], ["BARRY", 0.38, 0.445], ["LAMPARD", 0.62, 0.445], ["MILNER", 0.85, 0.426], ["A. COLE", 0.15, 0.693], ["UPSON", 0.38, 0.73], ["TERRY", 0.62, 0.73], ["JOHNSON", 0.85, 0.693], ["JAMES", 0.5, 0.868]], "h": ["DEFOE", "BARRY"], "al": {"DEFOE": ["jermain defoe"], "BARRY": ["gareth barry"]}, "d": {"DEFOE": "DEFOE", "BARRY": "BARRY"}}, {"lv": "LEYENDA", "t": "BRASIL", "s": "CUARTOS 2010  ·  1-2 vs HOLANDA", "c": "#fad420", "c2": "#008c3e", "xi": [["L. FABIANO", 0.5, 0.169], ["ROBINHO", 0.18, 0.334], ["KAKÁ", 0.5, 0.325], ["DANI ALVES", 0.82, 0.334], ["G. SILVA", 0.38, 0.518], ["FELIPE MELO", 0.62, 0.518], ["M. BASTOS", 0.17, 0.702], ["JUAN", 0.38, 0.739], ["LÚCIO", 0.62, 0.739], ["MAICON", 0.83, 0.702], ["JÚLIO CÉSAR", 0.5, 0.868]], "h": ["G. SILVA", "M. BASTOS"], "al": {"G. SILVA": ["gilberto silva", "gilberto"], "M. BASTOS": ["michel bastos", "bastos"]}, "d": {"G. SILVA": "GILBERTO SILVA", "M. BASTOS": "MICHEL BASTOS"}}]}];
 
 </script>
 <script>
@@ -522,21 +561,23 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.on){S.bu
 (function(){rec.trophies=rec.trophies||{};ROSCOS.forEach(r=>{if(rec[r.id]!=null&&!rec.trophies[r.id])rec.trophies[r.id]={name:r.name,sub:r.sub,week:r.week||1,best:rec[r.id],date:Date.now()}});save()})();
 // ===================== QUIZZES DE LOS VÍDEOS =====================
 const GAMES=[
- {key:'ex',icon:'📝',col:'#5c3478',title:'El Examen de Pirlosofía',desc:'5 preguntas, de alevín a leyenda',list:EXAMENES,n:q=>q.qs.length},
+ {key:'qs',icon:'❓',col:'#5c3478',title:'¿Quién soy?',desc:'Una silueta y 5 pistas. Cuantas menos necesites, mejor',list:QUIENSOY,n:q=>5},
+ {key:'on',icon:'👕',col:'#1d6b3a',title:'Completa el once',desc:'Faltan dos jugadores en cada once mítico',list:ONCES,n:q=>q.ts.reduce((a,t)=>a+t.h.length,0)},
+ {key:'ex',icon:'📝',col:'#3a4a9c',title:'El Examen de Pirlosofía',desc:'5 preguntas, de alevín a leyenda',list:EXAMENES,n:q=>q.qs.length},
  {key:'im',icon:'🕵️',col:'#b0262c',title:'El Impostor',desc:'Tres cumplen la pista y uno sobra. ¿Cuál?',list:IMPOSTORES,n:q=>q.rs.length},
  {key:'tr',icon:'🧭',col:'#1f6f8b',title:'Adivina por la trayectoria',desc:'Salen los escudos de su carrera, uno a uno',list:TRAYECTORIAS,n:q=>q.rs.length},
- {key:'sb',icon:'❓',col:'#2e8c46',title:'¿Te sabes el nombre?',desc:'Mira la cara y escribe su nombre',list:SABES,n:q=>q.rs.length}];
-const LIM={ex:20,im:15,tr:30,sb:30};
+ {key:'sb',icon:'👤',col:'#c46a1c',title:'¿Te sabes el nombre?',desc:'Mira la cara y escribe su nombre',list:SABES,n:q=>q.rs.length}];
+const LIM={ex:20,im:15,tr:30,sb:30,qs:25,on:45};
 const qr=id=>(rec.quiz=rec.quiz||{},rec.quiz[id]);
 const gOf=id=>GAMES.find(g=>g.list.some(q=>q.id===id));
 function tierQ(s,n){return s===n?'oro':s===n-1?'plata':s===n-2&&n>3?'bronce':s===n-2&&n===3?'bronce':'none'}
-function qMedal(q,g){const r=qr(q.id);if(!r||!r.done)return `<span class="medal none" aria-hidden="true">${g.icon}</span>`;const n=g.n(q),s=r.score,t=tierQ(s,n);return `<span class="medal ${t}" aria-hidden="true">${t==='oro'?'🏆':s+'/'+n}</span>`}
+function qMedal(q,g){const r=qr(q.id);if(!r||!r.done)return `<span class="medal none" aria-hidden="true">${g.icon}</span>`;const n=g.n(q),s=r.score,t=tierQ(s,n);return `<span class="medal ${t}" aria-hidden="true">${t==='oro'?'🏆':g.key==='qs'?(s?'P'+(6-s):'✗'):s+'/'+n}</span>`}
 let Q={t:null,iv:null};
 function stopQ(){clearTimeout(Q.t);clearInterval(Q.iv);Q.t=Q.iv=null}
 function cover(o,mini){return `<div class="cv${mini?' mini':''}" style="--c1:${o.col};--c2:${o.col2||o.col}">
  ${o.chip&&!mini?`<span class="chip">${o.chip}</span>`:''}<div class="medl"><span>${o.icon}</span></div>
  <div class="ribbon">${o.title}</div>${o.sub&&!mini?`<div class="csub">${o.sub}</div>`:''}</div>`}
-const CV2={ex:'#7a4a9c',im:'#d64a44',tr:'#2f93b3',sb:'#43aa5e'};
+const CV2={qs:'#8a5cb0',on:'#2f9a52',ex:'#5a6cc4',im:'#d64a44',tr:'#2f93b3',sb:'#e8913c'};
 function home(){S.on=false;clearInterval(S.timer);stopQ();
  const w=activeRoscos(),played=w.filter(r=>lockedUntil(r.id)).length;
  const items=[{k:'rosco',icon:'🔤',col:'#1e3470',col2:'#2f56b0',title:'EL ROSCO',sub:'Una pregunta por letra, de la A a la Z',chip:pending()?'▶ A MEDIAS':`SEMANA ${weekOf(Date.now())} · ${played}/${w.length}`},
@@ -555,12 +596,12 @@ function home(){S.on=false;clearInterval(S.timer);stopQ();
  $('#hofbtn').onclick=hallOfFame;
  cards.forEach((b,k)=>b.onclick=()=>{ac();if(k!==cur()){go(k);return}Q.homeIdx=k;const g=b.dataset.g;if(g==='rosco'){pending()?resumeScreen():roscoMenu()}else gameMenu(GAMES.find(x=>x.key===g))})}
 const menu=home;
-const RULES={ex:'Elige una de las 4 respuestas. Tienes <b>20 segundos</b> por pregunta.',im:'Toca al impostor: el único que <b>no</b> cumple la pista. <b>15 segundos</b> por ronda.',tr:'Van saliendo los escudos de su carrera. Cuantos menos necesites, mejor. Tienes <b>30 segundos</b> por jugador.',sb:'Escribe el nombre con el que se le conocía. Vale sin tildes y con pequeñas erratas. <b>30 segundos</b> y un solo intento por cara.'};
+const RULES={qs:'Sale la silueta y una pista. Escribe quién es cuando lo sepas: si fallas, sale la siguiente pista. <b>Oro</b> si lo sacas con la primera, <b>plata</b> con la segunda y <b>bronce</b> con la tercera. <b>25 segundos</b> por pista.',on:'En cada once faltan dos jugadores. Toca el hueco con <b>?</b> y escribe su nombre: un solo intento por hueco y <b>45 segundos</b> por equipo.',ex:'Elige una de las 4 respuestas. Tienes <b>20 segundos</b> por pregunta.',im:'Toca al impostor: el único que <b>no</b> cumple la pista. <b>15 segundos</b> por ronda.',tr:'Van saliendo los escudos de su carrera. Cuantos menos necesites, mejor. Tienes <b>30 segundos</b> por jugador.',sb:'Escribe el nombre con el que se le conocía. Vale sin tildes y con pequeñas erratas. <b>30 segundos</b> y un solo intento por cara.'};
 function gameMenu(g){stopQ();
  ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button>${cover({icon:g.icon,col:g.col,col2:CV2[g.key],title:g.title.toUpperCase()},true)}
  <p>${RULES[g.key]}</p><p class="note">Cada quiz se juega <b>una sola vez</b>: si sales a mitad, la pregunta sigue contando.</p>
- <div class="pick">${g.list.map(q=>{const r=qr(q.id),n=g.n(q);return `<button class="rc${r&&r.done?' lk':''}" data-q="${q.id}">${qMedal(q,g)}<span><b>${q.name}</b><small>${q.sub}</small><br>${r&&r.done?`<span class="tier ${tierQ(r.score,n)}">🔒 Jugado · ${r.score}/${n}${tierQ(r.score,n)!=='none'?' · '+tierName(tierQ(r.score,n)):''}</span><br><small>Toca para ver tus respuestas</small>`:r?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span>':`<small>${n} ${g.key==='ex'?'preguntas':g.key==='sb'?'caras':g.key==='tr'?'jugadores':'rondas'} · sin jugar</small>`}</span></button>`}).join('')}</div>
- <p class="legend">🥇 Oro: todas · 🥈 Plata: 1 fallo · 🥉 Bronce: 2 fallos</p>
+ <div class="pick">${g.list.map(q=>{const r=qr(q.id),n=g.n(q);return `<button class="rc${r&&r.done?' lk':''}" data-q="${q.id}">${qMedal(q,g)}<span><b>${q.name}</b><small>${q.sub}</small><br>${r&&r.done?`<span class="tier ${tierQ(r.score,n)}">🔒 Jugado · ${g.key==='qs'?(r.score?'pista '+(6-r.score):'sin acertar'):r.score+'/'+n}${tierQ(r.score,n)!=='none'?' · '+tierName(tierQ(r.score,n)):''}</span><br><small>Toca para ver tus respuestas</small>`:r?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span>':`<small>${g.key==='qs'?'5 pistas':g.key==='on'?n+' huecos en 3 onces':n+' '+(g.key==='ex'?'preguntas':g.key==='sb'?'caras':g.key==='tr'?'jugadores':'rondas')} · sin jugar</small>`}</span></button>`}).join('')}</div>
+ <p class="legend">${g.key==='qs'?'🥇 Oro: a la 1.ª pista · 🥈 Plata: a la 2.ª · 🥉 Bronce: a la 3.ª':'🥇 Oro: todas · 🥈 Plata: 1 fallo · 🥉 Bronce: 2 fallos'}</p>
  <button class="btn" id="hofbtn" style="width:100%;margin-top:8px">🏆 Mi Salón de la fama</button>`);
  $('#tohome').onclick=home;$('#hofbtn').onclick=hallOfFame;
  $('#card').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ac();const q=g.list.find(x=>x.id===b.dataset.q),r=qr(q.id);r&&r.done?qResult(g,q,false):playQ(g,q)})}
@@ -575,7 +616,9 @@ function timer(g,q,i,onEnd,onTick){const r=qr(q.id);if(!r.cur||r.cur.i!==i){r.cu
 function record(g,q,ok,x){const r=qr(q.id);stopQ();r.st.push(ok?1:0);r.x.push(x==null?null:x);delete r.cur;save();ok?SFX.ok():SFX.bad();
  const d=$('.dots i.cur');if(d){d.className=ok?'ok':'bad'}}
 function nextBtn(g,q){const r=qr(q.id),last=r.st.length>=g.n(q);const w=$('#nx');w.innerHTML=`<button class="btn" id="nxb" style="width:100%;margin-top:12px;font-size:21px">${last?'Ver resultado ▶':'Siguiente ▶'}</button>`;$('#nxb').onclick=()=>last?endQ(g,q):showQ(g,q);$('#nxb').focus({preventScroll:true})}
-function showQ(g,q){stopQ();const r=qr(q.id),i=r.st.length;
+function okName(v,main,al){return correct(v,[0,0,0,main,al||[]])||[main,...(al||[])].some(o=>{const u=flat(v),f=flat(o);return f.length>=4&&f.length<6&&lev(u,f)<=(f.length>=5?1:0)})}
+function showQ(g,q){stopQ();const r=qr(q.id);r.st=r.st||[];const i=r.st.length;
+ if(g.key==='qs')return showQS(g,q);if(g.key==='on')return showON(g,q);
  if(g.key==='ex'){const it=q.qs[i];ov(`${qTop(g,q,i,LV5[i]||LV5[4])}${it[4]?`<img class="qimg" src="${it[4]}" alt="Balón de la pregunta">`:''}<div class="qq">${esc(it[0])}</div>
   <div class="opts">${it[1].map((o,k)=>`<button class="opt" data-k="${k}"><span>${'ABCD'[k]}</span>${esc(o)}</button>`).join('')}</div><div class="fact" id="fact"></div><div id="nx"></div>`);
   const ans=k=>{const ok=k===it[2];record(g,q,ok,k);$('#card').querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.k;b.disabled=true;b.classList.add(j===it[2]?'ok':j===k?'bad':'dim')});
@@ -600,14 +643,57 @@ function showQ(g,q){stopQ();const r=qr(q.id),i=r.st.length;
    $('#fact').innerHTML=`<b class="${ok?'g':'r'}">${ok?'¡Correcto!':v==null?'¡Tiempo!':v===''?'¡Una pena!':'¡Fallo!'}</b> Es <b>${esc(it[1])}</b>.`;nextBtn(g,q)};
   $('#sf').onsubmit=e=>{e.preventDefault();const v=$('#sa').value;if(!flat(v)){$('#sa').focus();return}ans(v)};$('#nose').onclick=()=>ans('');
   setTimeout(()=>{const a=$('#sa');if(a)a.focus({preventScroll:true})},60);timer(g,q,i,()=>ans(null));return}}
+
+function showQS(g,q){const r=qr(q.id);r.p=r.p||1;r.tries=r.tries||[];const p=r.p;
+ ov(`<div class="qtop"><span class="pill" style="background:#5c3478">PISTA ${p}/5</span><span class="qn">${q.name}</span></div>
+ <div class="dots">${[1,2,3,4,5].map(k=>`<i class="${k<p?'bad':k===p?'cur':''}"></i>`).join('')}</div><div class="tbar"><div id="tb"></div></div>
+ <div class="silw"><img class="sil" src="img/q/qs_${q.e}_s.webp" alt="Silueta del jugador"><b class="qmark">?</b></div>
+ <div class="clues">${q.cl.slice(0,p).map((c,k)=>`<div class="cl${k===p-1?' new':''}"><span>${k+1}</span>${esc(c)}</div>`).join('')}</div>
+ ${r.tries.length?`<p class="note" style="margin:4px 0">No era: ${r.tries.map(esc).join(', ')}</p>`:''}
+ <form id="sf" autocomplete="off" style="margin-top:6px"><input id="sa" placeholder="¿Quién soy?" aria-label="Tu respuesta" autocapitalize="words" spellcheck="false"><button class="btn" type="submit">OK</button></form>
+ <button class="btn alt" id="nose" style="width:100%;margin-top:8px">${p<5?'Otra pista ▶':'Me rindo'}</button><div class="fact" id="fact"></div><div id="nx"></div>`);
+ const sc=()=>{const c=$('.clues');if(c)c.lastElementChild.scrollIntoView({block:'nearest'})};sc();
+ const next=(wrong)=>{stopQ();delete r.cur;if(wrong!=null)r.tries.push(wrong);if(r.p>=5){r.p=6;return finQS(g,q,false)}r.p++;save();SFX.bad();setTimeout(()=>showQS(g,q),wrong!=null?650:0)};
+ $('#sf').onsubmit=e=>{e.preventDefault();const v=$('#sa').value;if(!flat(v)){$('#sa').focus();return}
+  if(okName(v,q.ans,q.al)){stopQ();delete r.cur;finQS(g,q,true)}else{$('#sa').classList.add('shake');$('#fact').innerHTML='<b class="r">¡No soy yo!</b>';next(v)}};
+ $('#nose').onclick=()=>next(null);
+ setTimeout(()=>{const a=$('#sa');if(a)a.focus({preventScroll:true})},60);timer(g,q,p,()=>next(null))}
+function finQS(g,q,ok){const r=qr(q.id);r.st=[ok?1:0];r.score=ok?6-Math.min(r.p,5):0;r.done=true;r.date=Date.now();save();ok?SFX.ok():SFX.bad();
+ ov(`<div class="silw rev"><img class="sil" src="img/q/qs_${q.e}_c.webp" alt="${esc(q.ans)}"></div><div class="soy">¡SOY ${esc(q.ans.toUpperCase())}!</div>
+ <p style="margin:4px 0"><b class="${ok?'g':'r'}" style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?`¡Lo sacaste con la pista ${Math.min(r.p,5)}!`:'Esta vez no lo sacaste.'}</b></p><div id="nx"></div>`);
+ $('#nx').innerHTML='<button class="btn" id="nxb" style="width:100%;margin-top:12px;font-size:21px">Ver resultado ▶</button>';$('#nxb').onclick=()=>qResult(g,q,true)}
+function showON(g,q){const r=qr(q.id);let off=0,ti=0;for(;ti<q.ts.length;ti++){if(r.st.length<off+q.ts[ti].h.length)break;off+=q.ts[ti].h.length}
+ if(ti>=q.ts.length)return endQ(g,q);const t=q.ts[ti],LVx=LV3[ti]||LV3[2];let sel=null;
+ ov(`<div class="qtop"><span class="pill" style="background:${LVx[1]}">${t.lv}</span><span class="qn">${q.name} · ${ti+1}/${q.ts.length}</span></div>
+ <div class="dots">${Array.from({length:g.n(q)},(_,k)=>`<i class="${k<r.st.length?(r.st[k]?'ok':'bad'):k>=off&&k<off+t.h.length?'cur':''}"></i>`).join('')}</div><div class="tbar"><div id="tb"></div></div>
+ <div class="teamh"><b>${esc(t.t)}</b><small>${esc(t.s)}</small></div>
+ <div class="pitch" style="--k:${t.c};--k2:${t.c2}">${t.xi.map(([nm,x,y])=>{const hi=t.h.indexOf(nm);return `<div class="pl${hi>=0?' hid':''}" style="left:${x*100}%;top:${y*100}%"${hi>=0?` data-h="${hi}"`:''}><i>${hi>=0?'?':''}</i><span>${hi>=0?'¿…?':esc(nm)}</span></div>`}).join('')}</div>
+ <form id="sf" autocomplete="off" style="margin-top:8px"><input id="sa" placeholder="Toca un hueco con ?" aria-label="Nombre del jugador" autocapitalize="words" spellcheck="false" disabled><button class="btn" type="submit" disabled>OK</button></form>
+ <div class="fact" id="fact"></div><div id="nx"></div>`);
+ const slots=[...$('#card').querySelectorAll('.pl.hid')];
+ // resolver los huecos en orden de toque: guardamos qué hueco es cada resultado
+ r.ord=r.ord||{};const ord=r.ord[ti]=r.ord[ti]||[];
+ const resOf=h=>{const k=ord.indexOf(h);return k<0?null:r.st[off+k]};
+ const paint2=()=>slots.forEach(e=>{const h=+e.dataset.h,res=resOf(h);e.classList.toggle('sel',sel===h&&res==null);if(res!=null){e.classList.remove('sel');e.classList.add(res?'okk':'badd');e.querySelector('span').textContent=t.d[t.h[h]];e.querySelector('i').textContent=res?'✓':'✗'}});
+ const pick=h=>{if(resOf(h)!=null)return;sel=h;SFX.tap();paint2();$('#sa').disabled=false;$('#sf button').disabled=false;$('#sa').placeholder='¿Quién juega aquí?';$('#sa').value='';$('#sa').focus({preventScroll:true})};
+ slots.forEach(e=>e.onclick=()=>pick(+e.dataset.h));
+ const finishTeam=()=>{stopQ();delete r.cur;save();$('#sa').disabled=true;$('#sf button').disabled=true;const last=r.st.length>=g.n(q);
+  $('#nx').innerHTML=`<button class="btn" id="nxb" style="width:100%;margin-top:12px;font-size:21px">${last?'Ver resultado ▶':'Siguiente once ▶'}</button>`;$('#nxb').onclick=()=>last?endQ(g,q):showON(g,q)};
+ const answer=(h,v)=>{const nm=t.h[h],ok=v!=null&&okName(v,t.d[nm],t.al[nm]);ord.push(h);r.st.push(ok?1:0);r.x.push(v||'');save();ok?SFX.ok():SFX.bad();sel=null;paint2();
+  $('#fact').innerHTML=`<b class="${ok?'g':'r'}">${ok?'¡Correcto!':v==null?'¡Tiempo!':'¡Fallo!'}</b> Era <b>${esc(t.d[nm])}</b>.`;$('#sa').value='';$('#sa').disabled=true;$('#sf button').disabled=true;$('#sa').placeholder='Toca un hueco con ?';
+  if(ord.length>=t.h.length)finishTeam();else{const nx=t.h.findIndex((_,k)=>resOf(k)==null);if(nx>=0)setTimeout(()=>pick(nx),400)}};
+ $('#sf').onsubmit=e=>{e.preventDefault();if(sel==null)return;const v=$('#sa').value;if(!flat(v)){$('#sa').focus();return}answer(sel,v)};
+ paint2();if(ord.length>=t.h.length)return finishTeam();
+ timer(g,q,ti,()=>{for(let k=0;k<t.h.length;k++)if(resOf(k)==null){ord.push(k);r.st.push(0);r.x.push('')}save();SFX.bad();sel=null;paint2();$('#fact').innerHTML='<b class="r">¡Tiempo!</b>';finishTeam()});
+ const first=t.h.findIndex((_,k)=>resOf(k)==null);if(first>=0)pick(first)}
 function endQ(g,q){const r=qr(q.id),n=g.n(q);if(!r.done){r.done=true;r.score=r.st.reduce((a,b)=>a+b,0);r.date=Date.now();save();SFX.end()}qResult(g,q,true)}
 function qResult(g,q,fresh){stopQ();const r=qr(q.id),n=g.n(q),s=r.score,t=tierQ(s,n);
- const msg=s===n?'¡PLENO! Eres un pirlosófico del balón.':s>=n-1?'Casi perfecto.':s>=Math.ceil(n/2)?'Nada mal.':'A repasar fútbol, crack.';
- const items=g.key==='ex'?q.qs.map((it,k)=>[it[0],it[1][it[2]]]):g.key==='im'?q.rs.map(it=>[it[0],'Impostor: '+it[1][it[2]]]):g.key==='tr'?q.rs.map((it,k)=>['Jugador '+(k+1),it.name+(r.st[k]&&r.x[k]?` (${r.x[k]} escudos)`:'')]):q.rs.map((it,k)=>['Cara '+(k+1),it[1]]);
- const txt=`He sacado ${s}/${n} en ${q.name} de Pirlosofía. ¿Me superas? Juega aquí:`;
- ov(`<h2>${fresh?'¡FIN!':q.name}</h2>${fresh?`<p style="margin:0">${q.name}</p>`:''}<div class="score">${s}/${n}</div><p><b>${msg}</b></p>
+ const msg=g.key==='qs'?(s===5?'¡A la primera! Eres un crack del fútbol de los 2000.':s>0?'Lo sacaste con la pista '+(6-s)+'.':'Era '+q.ans+'.'):s===n?'¡PLENO! Eres un pirlosófico del balón.':s>=n-1?'Casi perfecto.':s>=Math.ceil(n/2)?'Nada mal.':'A repasar fútbol, crack.';
+ const items=g.key==='qs'?q.cl.map((c,k)=>['Pista '+(k+1),c]):g.key==='on'?q.ts.flatMap((t,ti)=>{const o=(r.ord||{})[ti]||t.h.map((_,k)=>k);return o.map(h=>[t.t,t.d[t.h[h]]])}):g.key==='ex'?q.qs.map((it,k)=>[it[0],it[1][it[2]]]):g.key==='im'?q.rs.map(it=>[it[0],'Impostor: '+it[1][it[2]]]):g.key==='tr'?q.rs.map((it,k)=>['Jugador '+(k+1),it.name+(r.st[k]&&r.x[k]?` (${r.x[k]} escudos)`:'')]):q.rs.map((it,k)=>['Cara '+(k+1),it[1]]);
+ const txt=g.key==='qs'?(s?`He adivinado ${q.name} de Pirlosofía con la pista ${6-s}. ¿Lo sacas tú antes?`:`No he sacado ${q.name} de Pirlosofía. ¿Lo sacas tú?`)+' Juega aquí:':`He sacado ${s}/${n} en ${q.name} de Pirlosofía. ¿Me superas? Juega aquí:`;
+ ov(`<h2>${fresh?'¡FIN!':q.name}</h2>${fresh?`<p style="margin:0">${q.name}</p>`:''}<div class="score">${g.key==='qs'?(s?'PISTA '+(6-s):'✗'):s+'/'+n}</div><p><b>${msg}</b></p>
  <div class="bigmedal">${qMedal(q,g)}<div class="tier ${t}" style="font-size:20px;margin-top:4px">${t!=='none'?(fresh?'¡MEDALLA DE '+tierName(t)+'!':tierName(t)):'SIN MEDALLA'}</div></div>
- <div class="list">${items.map((it,k)=>`<div><span class="lt" style="background:${r.st[k]?'var(--ok)':'var(--bad)'}">${k+1}</span>${esc(it[1])}<br><small class="note">${esc(it[0])}</small></div>`).join('')}</div>
+ <div class="list">${items.map((it,k)=>`<div><span class="lt" style="background:${g.key==='qs'?(k<Math.min(r.p||1,5)?'#5c3478':'#b9ae95'):r.st[k]?'var(--ok)':'var(--bad)'}">${k+1}</span>${esc(it[1])}<br><small class="note">${esc(it[0])}</small></div>`).join('')}</div>
  <p class="note" style="margin:10px 0 4px">🔒 Este quiz ya está jugado: solo vale el primer intento.</p>
  <button class="btn" id="hofb2">🏆 Mi Salón de la fama</button> <button class="btn alt" id="mn">Más quizzes</button>
  <p style="margin:12px 0 0"><b>Reta a un amigo</b></p>${inviteUI(txt,'qinv')}`);
@@ -615,7 +701,7 @@ function qResult(g,q,fresh){stopQ();const r=qr(q.id),n=g.n(q),s=r.score,t=tierQ(
 function quizHof(){const done=GAMES.flatMap(g=>g.list.filter(q=>(qr(q.id)||{}).done).map(q=>[g,q]));const c={oro:0,plata:0,bronce:0};
  done.forEach(([g,q])=>{const t=tierQ(qr(q.id).score,g.n(q));if(c[t]!=null)c[t]++});
  return `<p class="tier" style="color:#c8322b;margin:18px 0 0;text-align:left;font-size:20px">LOS QUIZZES</p><div class="sum"><span>🥇 ${c.oro}</span><span>🥈 ${c.plata}</span><span>🥉 ${c.bronce}</span><span>📋 ${done.length}</span></div>
- ${done.length?`<div class="pick" style="margin:4px 0">${done.map(([g,q])=>{const r=qr(q.id),n=g.n(q),t=tierQ(r.score,n);return `<div class="rc" style="cursor:default">${qMedal(q,g)}<span><b>${q.name}</b><small>${g.title}</small><br><span class="tier ${t}">${tierName(t)} · ${r.score}/${n}</span><br><small>${fdate(r.date)}</small></span></div>`}).join('')}</div>`:'<p>Todavía no has jugado ningún quiz.</p>'}`}
+ ${done.length?`<div class="pick" style="margin:4px 0">${done.map(([g,q])=>{const r=qr(q.id),n=g.n(q),t=tierQ(r.score,n);return `<div class="rc" style="cursor:default">${qMedal(q,g)}<span><b>${q.name}</b><small>${g.title}</small><br><span class="tier ${t}">${tierName(t)} · ${g.key==='qs'?(r.score?'pista '+(6-r.score):'sin acertar'):r.score+'/'+n}</span><br><small>${fdate(r.date)}</small></span></div>`}).join('')}</div>`:'<p>Todavía no has jugado ningún quiz.</p>'}`}
 $('#home').onclick=()=>{if(S.on)persist();home()};
 
 build(activeRoscos()[0].items);home();
