@@ -643,7 +643,7 @@ function showRank(id,title,back){ov(`<h2>📊 RANKING</h2><p style="margin:0"><b
   if(!d.n){el.innerHTML='<p>Todavía no hay nadie en el ranking. ¡Puedes ser el primero!</p>';return}
   const ps=['🥇','🥈','🥉'];
   el.innerHTML=`<ol class="rk">${d.top.map((x,i)=>`<li class="${x[0]===rec.handle?'me':''}"><span class="ps">${ps[i]||i+1}</span><span class="hn">${esc(x[0])}</span><span class="sc">${rkScore(x[4],x[1],x[2])}</span><span class="tm">${fmt(x[3])}</span></li>`).join('')}</ol>
-  <p class="note">${d.n} ${d.n===1?'jugador':'jugadores'}${d.pos?` · <b>Tu puesto: ${d.pos}.º</b>`:rec.handle?'':' · Juega con tu @ para salir aquí'}</p>${RK&&rec.handle?`<p class="note">Juegas como <b>${esc(rec.handle)}</b> · <a href="#" id="chh">cambiar</a></p>`:''}`;
+  <p class="note">${d.n} ${d.n===1?'jugador':'jugadores'}${d.pos?` · <b>Tu puesto: ${d.pos}.º</b>`:rec.handle?'':' · <a href="#" id="chh">Pon tu @ para salir aquí</a>'}</p>${RK&&rec.handle?`<p class="note">Juegas como <b>${esc(rec.handle)}</b> · <a href="#" id="chh">cambiar</a></p>`:''}`;
   const c=$('#chh');if(c)c.onclick=e=>{e.preventDefault();askHandle(()=>showRank(id,title,back))}
  }).catch(()=>{const el=$('#rkl');if(el)el.innerHTML='<p>No se ha podido cargar el ranking. Prueba otra vez en un rato.</p>'})}
 function tierQ(s,n){return s===n?'oro':s===n-1?'plata':s===n-2&&n>3?'bronce':s===n-2&&n===3?'bronce':'none'}
@@ -789,7 +789,7 @@ function quizHof(){const done=GAMES.flatMap(g=>g.list.filter(q=>(qr(q.id)||{}).d
  ${done.length?`<div class="pick" style="margin:4px 0">${done.map(([g,q])=>{const r=qr(q.id),n=g.n(q),t=tierQ(r.score,n);return `<div class="rc" style="cursor:default">${qMedal(q,g)}<span><b>${q.name}</b><small>${g.title}</small><br><span class="tier ${t}">${tierName(t)} · ${g.key==='qs'?(r.score?'pista '+(6-r.score):'sin acertar'):r.score+'/'+n}</span><br><small>${fdate(r.date)}</small></span></div>`}).join('')}</div>`:'<p>Todavía no has jugado ningún quiz.</p>'}`}
 $('#home').onclick=()=>{if(S.on)persist();home()};
 
-build(activeRoscos()[0].items);home();
+build(activeRoscos()[0].items);home();if(needHandle())askHandle(home);
 </script>
 </body>
 </html>
