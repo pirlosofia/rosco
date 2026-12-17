@@ -202,6 +202,7 @@ body,input,button{font-variant-numeric:lining-nums}
 .medl .micon{width:84%;height:84%;object-fit:contain;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3));animation:bob 2.4s ease-in-out infinite}
 .btn.hofb{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;font:400 31px/1 Bangers,Anton,sans-serif;letter-spacing:.5px;padding:10px 10px 8px;color:#1c2340;white-space:nowrap}
 .hofb .hofi{font-size:36px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.medl.imgic:has(img[src*=escudo_icon]){width:50%;margin-top:16%}
 </style>
 </head>
 <body>
@@ -595,7 +596,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.on){S.bu
 const GAMES=[
  {key:'qs',icon:'img/quiensoy_icon.webp',col:'#5c3478',title:'¿Quién soy?',desc:'Una silueta y 5 pistas. Cuantas menos necesites, mejor',list:QUIENSOY,n:q=>5},
  {key:'on',icon:'img/once_icon.webp',col:'#1d6b3a',title:'Completa el once',desc:'Faltan dos jugadores en cada once mítico',list:ONCES,n:q=>q.ts.reduce((a,t)=>a+t.h.length,0)},
- {key:'es',icon:'🛡️',col:'#b4541c',title:'Adivina el escudo',desc:'Escudos sin letras: escribe de qué equipo es',list:ESCUDOS,n:q=>q.qs.length},
+ {key:'es',icon:'img/escudo_icon.webp',col:'#b4541c',title:'Adivina el escudo',desc:'Escudos sin letras: escribe de qué equipo es',list:ESCUDOS,n:q=>q.qs.length},
  {key:'ex',icon:'📝',col:'#3a4a9c',title:'El Examen de Pirlosofía',desc:'5 preguntas, de alevín a leyenda',list:EXAMENES,n:q=>q.qs.length},
  {key:'im',icon:'🕵️',col:'#b0262c',title:'El Impostor',desc:'Tres cumplen la pista y uno sobra. ¿Cuál?',list:IMPOSTORES,n:q=>q.rs.length},
  {key:'tr',icon:'🧭',col:'#1f6f8b',title:'Adivina por la trayectoria',desc:'Salen los escudos de su carrera, uno a uno',list:TRAYECTORIAS,n:q=>q.rs.length},
@@ -608,7 +609,7 @@ function qMedal(q,g){const r=qr(q.id);if(!r||!r.done)return `<span class="medal 
 let Q={t:null,iv:null};
 function stopQ(){clearTimeout(Q.t);clearInterval(Q.iv);Q.t=Q.iv=null}
 function cover(o,mini){return `<div class="cv${mini?' mini':''}" style="--c1:${o.col};--c2:${o.col2||o.col}">
- ${o.chip&&!mini?`<span class="chip">${o.chip}</span>`:''}<div class="medl${/rosco_icon|once_icon/.test(o.icon)?' imgic':''}">${o.icon.startsWith('img/')?`<img class="micon" src="${o.icon}" alt="">`:`<span>${o.icon}</span>`}</div>
+ ${o.chip&&!mini?`<span class="chip">${o.chip}</span>`:''}<div class="medl${/rosco_icon|once_icon|escudo_icon/.test(o.icon)?' imgic':''}">${o.icon.startsWith('img/')?`<img class="micon" src="${o.icon}" alt="">`:`<span>${o.icon}</span>`}</div>
  <div class="ribbon">${o.title}</div>${o.sub&&!mini?`<div class="csub">${o.sub}</div>`:''}</div>`}
 const CV2={es:'#e07a32',qs:'#8a5cb0',on:'#2f9a52',ex:'#5a6cc4',im:'#d64a44',tr:'#2f93b3',sb:'#e8913c'};
 function home(){S.on=false;clearInterval(S.timer);stopQ();
