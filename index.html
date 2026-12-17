@@ -200,6 +200,8 @@ body,input,button{font-variant-numeric:lining-nums}
 .medl.imgic{width:58%;background:none;border:0;box-shadow:none;margin:13% 0 -5%}
 .cv.mini .medl.imgic{width:70%;box-shadow:none}
 .medl .micon{width:84%;height:84%;object-fit:contain;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3));animation:bob 2.4s ease-in-out infinite}
+.btn.hofb{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;font:400 31px/1 Bangers,Anton,sans-serif;letter-spacing:.5px;padding:10px 10px 8px;color:#1c2340;white-space:nowrap}
+.hofb .hofi{font-size:36px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
 </style>
 </head>
 <body>
@@ -464,7 +466,7 @@ function resumeScreen(){const p=pending();if(!p)return menu();const {c,r}=p;
  <p style="font-size:19px">Tienes el <b>${esc(r.name)}</b> sin terminar: llevas <b style="color:var(--ok)">${c.nOk} aciertos</b> y <b style="color:var(--bad)">${c.nBad} fallos</b>, y te quedan <b>${fmt(c.left)}</b>.</p>
  <p class="note">La partida sigue contando: no se puede empezar de nuevo.</p>
  <button class="btn" id="go" style="width:100%;font-size:21px">▶ Seguir jugando</button>
- <button class="btn alt" id="hofb3" style="width:100%;margin-top:10px">🏆 Pulsa aquí para tu Salón de la fama</button>`);
+ <button class="btn hofb" id="hofb3" style="width:100%;margin-top:10px"><span class="hofi">🏆</span>Salón de la Fama</button>`);
  $('#go').onclick=()=>{ac();resume()};$('#hofb3').onclick=hallOfFame}
 function tick(){if(S.on&&!S.busy&&Date.now()-lastPersist>2000)persist();if(!S.on||S.busy)return;S.left-=.25;const s=Math.ceil(S.left);if(S.left<=10&&Math.abs(S.left-s)<.01&&s>0)SFX.tick();paint();if(S.left<=0)finish(true)}
 function start(r){if(lockedUntil(r.id))return menu();if(rec.cur&&rec.cur.id===r.id)return resume();rec.tries=rec.tries||{};rec.tries[r.id]=(rec.tries[r.id]||0)+1;S.first=rec.tries[r.id]===1;save();S.r=r;S.st=r.items.map(()=> 'p');S.cur=0;S.left=TIME;S.nOk=0;S.nBad=0;S.busy=false;S.on=true;build(r.items);face('normal');hideOv();showClue();clearInterval(S.timer);S.timer=setInterval(tick,250);setTimeout(()=>$('#ans').focus({preventScroll:true}),50);say('¿Preparado? Empieza por la A.');persist()}
@@ -563,7 +565,7 @@ function roscoMenu(){S.on=false;clearInterval(S.timer);
  <div class="pick">${activeRoscos().map(r=>{const b=rec[r.id],t=tierOf(r.id);const lk=lockedUntil(r.id);return `<button class="rc${lk?' lk':''}" data-id="${r.id}" ${lk?'disabled':''}>${medalHTML(r.id)}<span><b>${r.name}</b><small>${r.sub}</small><br>${lk?`<span class="tier" style="color:#c8322b">🔒 Jugado · roscos nuevos en ${leftTxt(lk)}</span><br>`:''}${rec.cur&&rec.cur.id===r.id?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span><br>':''}${t?`<span class="tier ${t}">${tierName(t)}${b!=null?' · '+b+'/25':''}</span><br><small>${nextGoal(r.id)}</small>`:'<small>Sin jugar · ¡a por la medalla!</small>'}</span></button>`}).join('')}</div>
  ${diamondHTML()}
  <p class="legend"><i class="coin oro"></i> Oro: las 25 · <i class="coin plata"></i> Plata: 1 fallo · <i class="coin bronce"></i> Bronce: 2 fallos · <i class="coin diamante"></i> Diamante: oro en los dos</p>
- <button class="btn" id="hofbtn" style="width:100%;margin:10px 0 6px;font-size:21px">🏆 Pulsa aquí para tu Salón de la fama</button>
+ <button class="btn hofb" id="hofbtn" style="width:100%;margin:10px 0 6px"><span class="hofi">🏆</span>Salón de la Fama</button>
  <p class="note">Contenido de aficionado, gratuito y no oficial.</p>`);
  $('#hofbtn').onclick=hallOfFame;$('#tohome').onclick=home;
  $('#card').querySelectorAll('.rc[data-id]').forEach(b=>b.onclick=()=>{ac();start(ROSCOS.find(r=>r.id===b.dataset.id))})}
@@ -583,7 +585,7 @@ function finish(timeout){if(!S.on)return;S.on=false;clearInterval(S.timer);paint
   <input id="hn" placeholder="@tuusuario" aria-label="Tu nombre o usuario" maxlength="20" autocapitalize="none" value="${esc(rec.name||'')}"><button class="btn" id="hb" style="margin-top:8px">Crear mi tarjeta</button><div id="hc"></div></div>`
   :`<p class="note"><b>Rosco completo.</b> Para el Salón de la fama solo cuenta el primer intento.</p>`):''}
  <div class="list">${r.items.map((it,i)=>`<div><span class="lt" style="background:${col[S.st[i]]}">${it[0]}</span>${it[3]}</div>`).join('')}</div>
- <p class="note" style="margin:10px 0 4px">🔒 Ya has jugado este rosco. <b>Roscos nuevos en ${leftTxt(rec.lock[r.id])}</b>.</p><button class="btn" id="hofb2">🏆 Mi Salón de la fama</button> <button class="btn alt" id="mn">Más juegos</button>
+ <p class="note" style="margin:10px 0 4px">🔒 Ya has jugado este rosco. <b>Roscos nuevos en ${leftTxt(rec.lock[r.id])}</b>.</p><button class="btn hofb" id="hofb2"><span class="hofi">🏆</span>Salón de la Fama</button> <button class="btn alt" id="mn">Más juegos</button>
  <p style="margin:12px 0 0"><b>Reta a un amigo</b></p>${inviteUI(txt,'inv')}`);
  $('#mn').onclick=menu;$('#hofb2').onclick=hallOfFame;if(ok===25&&S.first)wireCard(r,used);
  wireInvite(txt,'inv');}
@@ -616,7 +618,7 @@ function home(){S.on=false;clearInterval(S.timer);stopQ();
  ov(`<h2 style="margin:2px 0 0">Juegos de Pirlosofía</h2><p class="note" style="margin:2px 0 6px">Desliza y toca un juego · cada uno se juega <b>una sola vez</b></p>
  <div class="carw"><button class="arr l" id="al" aria-label="Juego anterior">‹</button><div class="car" id="car">${items.map(o=>`<button class="cvb" data-g="${o.k}" aria-label="${o.title}">${cover(o)}</button>`).join('')}</div><button class="arr r" id="ar" aria-label="Juego siguiente">›</button></div>
  <div class="cdots" id="cdots">${items.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>
- <button class="btn" id="hofbtn" style="width:100%;margin:8px 0 6px;font-size:21px">🏆 Pulsa aquí para tu Salón de la fama</button>
+ <button class="btn hofb" id="hofbtn" style="width:100%;margin:8px 0 6px"><span class="hofi">🏆</span>Salón de la Fama</button>
  <p class="note">Contenido de aficionado, gratuito y no oficial.</p>`);
  const car=$('#car'),cards=[...car.children],dots=[...$('#cdots').children];
  const cur=()=>{const c=car.scrollLeft+car.clientWidth/2;let b=0,bd=1e9;cards.forEach((e,k)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;b=k}});return b};
@@ -633,7 +635,7 @@ function gameMenu(g){stopQ();
  <p>${RULES[g.key]}</p><p class="note">Cada quiz se juega <b>una sola vez</b>: si sales a mitad, la pregunta sigue contando.</p>
  <div class="pick">${g.list.map(q=>{const r=qr(q.id),n=g.n(q);return `<button class="rc${r&&r.done?' lk':''}" data-q="${q.id}">${qMedal(q,g)}<span><b>${q.name}</b><small>${q.sub}</small><br>${r&&r.done?`<span class="tier ${tierQ(r.score,n)}">🔒 Jugado · ${g.key==='qs'?(r.score?'pista '+(6-r.score):'sin acertar'):r.score+'/'+n}${tierQ(r.score,n)!=='none'?' · '+tierName(tierQ(r.score,n)):''}</span><br><small>Toca para ver tus respuestas</small>`:r?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span>':`<small>${g.key==='qs'?'5 pistas':g.key==='on'?n+' huecos en 3 onces':n+' '+(g.key==='ex'?'preguntas':g.key==='es'?'escudos':g.key==='sb'?'caras':g.key==='tr'?'jugadores':'rondas')} · sin jugar</small>`}</span></button>`}).join('')}</div>
  <p class="legend">${g.key==='qs'?'<i class="coin oro"></i> Oro: a la 1.ª pista · <i class="coin plata"></i> Plata: a la 2.ª · <i class="coin bronce"></i> Bronce: a la 3.ª':'<i class="coin oro"></i> Oro: todas · <i class="coin plata"></i> Plata: 1 fallo · <i class="coin bronce"></i> Bronce: 2 fallos'}</p>
- <button class="btn" id="hofbtn" style="width:100%;margin-top:8px">🏆 Mi Salón de la fama</button>`);
+ <button class="btn hofb" id="hofbtn" style="width:100%;margin-top:8px"><span class="hofi">🏆</span>Salón de la Fama</button>`);
  $('#tohome').onclick=home;$('#hofbtn').onclick=hallOfFame;
  $('#card').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ac();const q=g.list.find(x=>x.id===b.dataset.q),r=qr(q.id);r&&r.done?qResult(g,q,false):playQ(g,q)})}
 function playQ(g,q){stopQ();rec.quiz=rec.quiz||{};if(!rec.quiz[q.id]){rec.quiz[q.id]={st:[],x:[],date:Date.now()};save()}const r=qr(q.id);
@@ -735,7 +737,7 @@ function qResult(g,q,fresh){stopQ();const r=qr(q.id),n=g.n(q),s=r.score,t=tierQ(
  <div class="bigmedal">${qMedal(q,g)}<div class="tier ${t}" style="font-size:20px;margin-top:4px">${t!=='none'?(fresh?'¡MEDALLA DE '+tierName(t)+'!':tierName(t)):'SIN MEDALLA'}</div></div>
  <div class="list">${items.map((it,k)=>`<div><span class="lt" style="background:${g.key==='qs'?(k<Math.min(r.p||1,5)?'#5c3478':'#b9ae95'):r.st[k]?'var(--ok)':'var(--bad)'}">${k+1}</span>${esc(it[1])}<br><small class="note">${esc(it[0])}</small></div>`).join('')}</div>
  <p class="note" style="margin:10px 0 4px">🔒 Este quiz ya está jugado: solo vale el primer intento.</p>
- <button class="btn" id="hofb2">🏆 Mi Salón de la fama</button> <button class="btn alt" id="mn">Más quizzes</button>
+ <button class="btn hofb" id="hofb2"><span class="hofi">🏆</span>Salón de la Fama</button> <button class="btn alt" id="mn">Más quizzes</button>
  <p style="margin:12px 0 0"><b>Reta a un amigo</b></p>${inviteUI(txt,'qinv')}`);
  $('#mn').onclick=()=>gameMenu(g);$('#hofb2').onclick=hallOfFame;wireInvite(txt,'qinv')}
 function quizHof(){const done=GAMES.flatMap(g=>g.list.filter(q=>(qr(q.id)||{}).done).map(q=>[g,q]));const c={oro:0,plata:0,bronce:0};
