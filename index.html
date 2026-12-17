@@ -394,6 +394,8 @@ const ONCES=[{"id": "on1", "name": "Completa el once #1", "sub": "El Barça de R
 const $=s=>document.querySelector(s);
 const KEY='pirlosofia-rosco-v1',TIME=180;
 let rec={};try{rec=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){rec={}}
+// Reinicio general de contadores (17-12-2026, con la llegada del ranking)
+const EPOCH='2026-12-17-ranking';if(rec.epoch!==EPOCH){rec={epoch:EPOCH};try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}};
 const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
 const flat=s=>norm(s).replace(/ /g,'');
