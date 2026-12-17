@@ -186,6 +186,13 @@ body.menu .ov{background:transparent}
 .pl.okk i,.pl.okk span{background:var(--ok);color:#fff;animation:none}.pl.badd i,.pl.badd span{background:var(--bad);color:#fff;animation:none}
 .qimg.crest{width:min(72%,270px);border-radius:16px;box-shadow:0 6px 0 #1c2340}
 .qimg.rev2{animation:pop .4s}
+.medal.oro,.medal.plata,.medal.bronce,.medal.diamante{font-size:0;color:transparent;border:0;box-shadow:0 4px 0 rgba(28,35,64,.35);background:url(img/coin_oro.webp) center/contain no-repeat}
+.medal.plata{background-image:url(img/coin_plata.webp)}.medal.bronce{background-image:url(img/coin_bronce.webp)}.medal.diamante{background-image:url(img/coin_diamante.webp);animation:coinshine 1.6s ease-in-out infinite alternate}
+@keyframes coinshine{to{filter:drop-shadow(0 0 10px #7fe1ff)}}
+.bigmedal .medal.oro,.bigmedal .medal.plata,.bigmedal .medal.bronce,.bigmedal .medal.diamante{width:120px;height:120px;animation:coinflip .9s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes coinflip{0%{transform:rotateY(540deg) scale(.4)}100%{transform:none}}
+.coin{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.32em;background:url(img/coin_oro.webp) center/contain no-repeat}
+.coin.plata{background-image:url(img/coin_plata.webp)}.coin.bronce{background-image:url(img/coin_bronce.webp)}.coin.diamante{background-image:url(img/coin_diamante.webp)}
 </style>
 </head>
 <body>
@@ -514,7 +521,7 @@ function nextGoal(id){const b=rec[id]||0;if(b>=25)return 'Medalla de oro: ¡rosc
  const g=b<23?[23,'BRONCE','máximo 2 fallos']:b<24?[24,'PLATA','máximo 1 fallo']:[25,'ORO','ningún fallo'];return `Siguiente: ${g[1]} (${g[2]})`}
 function golds(){return activeRoscos().filter(r=>tierOf(r.id)==='oro').length}
 function diamondHTML(){const g=golds(),n=activeRoscos().length,on=g===n;
- return `<div class="rc" style="cursor:default;${on?'':'opacity:.85'}"><span class="medal ${on?'diamante':'none'}" aria-hidden="true">${on?'💎':g+'/'+n}</span><span><b>${on?'¡DIAMANTE!':'Medalla de diamante'}</b><small>${on?'Tienes el oro en todos los roscos. Eres leyenda.':'Consigue el oro en los '+n+' roscos de esta semana ('+g+' de '+n+')'}</small></span></div>`}
+ return `<div class="rc" style="cursor:default;${on?'':'opacity:.85'}"><span class="medal ${on?'diamante':'none'}" aria-hidden="true">${on?'':g+'/'+n}</span><span><b>${on?'¡DIAMANTE!':'Medalla de diamante'}</b><small>${on?'Tienes el oro en todos los roscos. Eres leyenda.':'Consigue el oro en los '+n+' roscos de esta semana ('+g+' de '+n+')'}</small></span></div>`}
 function medalHTML(id){const t=tierOf(id),b=rec[id];return `<span class="medal ${t||'none'}" aria-hidden="true">${t==='oro'?'🏆':b!=null?b:'A-Z'}</span>`}
 
 // pantallas
@@ -530,9 +537,9 @@ function hallOfFame(){S.on=false;clearInterval(S.timer);
  const weeks=[...new Set(ids.map(id=>T[id].week||1))].sort((a,b)=>b-a);
  const row=id=>{const t=T[id],tr=tierOf(id);return `<div class="rc" style="cursor:default">${medalHTML(id)}<span><b>${esc(t.name)}</b><small>${esc(t.sub||'')}</small><br><span class="tier ${tr}">${tierName(tr)} · ${t.best}/25</span><br><small>${fdate(t.date)}</small>${t.perfect?`<br><button class="btn" data-card="${id}" style="min-height:40px;padding:4px 12px;font-size:16px;margin-top:6px">⭐ Ver mi tarjeta</button>`:''}</span></div>`};
  ov(`<h2>🏆 Tu Salón de la fama</h2><p class="tier" style="color:#c8322b;margin:10px 0 0;text-align:left;font-size:20px">EL ROSCO</p>
- <div class="sum" style="flex-wrap:wrap"><span>💎 ${nd}</span><span>🥇 ${cnt.oro}</span><span>🥈 ${cnt.plata}</span><span>🥉 ${cnt.bronce}</span><span>⭐ ${perf.length}</span></div>
- <p class="legend">💎 Diamantes · 🥇 Oros · 🥈 Platas · 🥉 Bronces · ⭐ Roscos completos a la primera</p>
- ${ids.length?weeks.map(w=>`<p class="tier" style="color:#c8322b;margin:14px 0 4px;text-align:left">SEMANA ${w}${D[w]?' · 💎 DIAMANTE':''}</p><div class="pick" style="margin:4px 0">${ids.filter(id=>(T[id].week||1)===w).map(row).join('')}</div>`).join('')
+ <div class="sum" style="flex-wrap:wrap"><span><i class="coin diamante"></i> ${nd}</span><span><i class="coin oro"></i> ${cnt.oro}</span><span><i class="coin plata"></i> ${cnt.plata}</span><span><i class="coin bronce"></i> ${cnt.bronce}</span><span>⭐ ${perf.length}</span></div>
+ <p class="legend"><i class="coin diamante"></i> Diamantes · <i class="coin oro"></i> Oros · <i class="coin plata"></i> Platas · <i class="coin bronce"></i> Bronces · ⭐ Roscos completos a la primera</p>
+ ${ids.length?weeks.map(w=>`<p class="tier" style="color:#c8322b;margin:14px 0 4px;text-align:left">SEMANA ${w}${D[w]?' · <i class="coin diamante"></i> DIAMANTE':''}</p><div class="pick" style="margin:4px 0">${ids.filter(id=>(T[id].week||1)===w).map(row).join('')}</div>`).join('')
   :'<p style="margin:14px 0">Todavía no tienes trofeos de roscos. ¡Juega tu primer rosco!</p>'}
  ${quizHof()}
  <div id="hofcard"></div>
@@ -548,7 +555,7 @@ function roscoMenu(){S.on=false;clearInterval(S.timer);
  <p class="tier" style="color:#c8322b;margin:4px 0 0">SEMANA ${weekOf(Date.now())} · roscos nuevos en ${leftTxt(nextBoundary(Date.now()))}</p>
  <div class="pick">${activeRoscos().map(r=>{const b=rec[r.id],t=tierOf(r.id);const lk=lockedUntil(r.id);return `<button class="rc${lk?' lk':''}" data-id="${r.id}" ${lk?'disabled':''}>${medalHTML(r.id)}<span><b>${r.name}</b><small>${r.sub}</small><br>${lk?`<span class="tier" style="color:#c8322b">🔒 Jugado · roscos nuevos en ${leftTxt(lk)}</span><br>`:''}${rec.cur&&rec.cur.id===r.id?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span><br>':''}${t?`<span class="tier ${t}">${tierName(t)}${b!=null?' · '+b+'/25':''}</span><br><small>${nextGoal(r.id)}</small>`:'<small>Sin jugar · ¡a por la medalla!</small>'}</span></button>`}).join('')}</div>
  ${diamondHTML()}
- <p class="legend">🥇 Oro: las 25 · 🥈 Plata: 1 fallo · 🥉 Bronce: 2 fallos · 💎 Diamante: oro en los dos</p>
+ <p class="legend"><i class="coin oro"></i> Oro: las 25 · <i class="coin plata"></i> Plata: 1 fallo · <i class="coin bronce"></i> Bronce: 2 fallos · <i class="coin diamante"></i> Diamante: oro en los dos</p>
  <button class="btn" id="hofbtn" style="width:100%;margin:10px 0 6px;font-size:21px">🏆 Pulsa aquí para tu Salón de la fama</button>
  <p class="note">Contenido de aficionado, gratuito y no oficial.</p>`);
  $('#hofbtn').onclick=hallOfFame;$('#tohome').onclick=home;
@@ -563,7 +570,7 @@ function finish(timeout){if(!S.on)return;S.on=false;clearInterval(S.timer);paint
  const txt=`He acertado ${ok}/25 en el ${r.name} de Pirlosofía. ¿Me superas? Juega aquí:`;
  ov(`<h2>${timeout?'¡TIEMPO!':'¡FIN DEL ROSCO!'}</h2><div class="score">${ok}/25</div><p><b>${msg}</b></p>
  <div class="sum"><span style="color:var(--ok)">✓ ${ok}</span><span style="color:var(--bad)">✗ ${S.nBad}</span><span style="color:#8a8fa8">— ${sin}</span></div>
- <div class="bigmedal">${medalHTML(r.id)}<div class="tier ${after}" style="font-size:20px;margin-top:4px">${up?'¡NUEVA MEDALLA: '+tierName(after)+'!':tierName(after)}</div><small class="note">${nextGoal(r.id)}</small>${golds()===activeRoscos().length&&gBefore<activeRoscos().length?'<div class="bigmedal"><span class="medal diamante">💎</span><div class="tier diamante" style="font-size:22px;margin-top:4px">¡MEDALLA DE DIAMANTE!</div><small class="note">Oro en todos los roscos</small></div>':''}</div>
+ <div class="bigmedal">${medalHTML(r.id)}<div class="tier ${after}" style="font-size:20px;margin-top:4px">${up?'¡NUEVA MEDALLA: '+tierName(after)+'!':tierName(after)}</div><small class="note">${nextGoal(r.id)}</small>${golds()===activeRoscos().length&&gBefore<activeRoscos().length?'<div class="bigmedal"><span class="medal diamante"></span><div class="tier diamante" style="font-size:22px;margin-top:4px">¡MEDALLA DE DIAMANTE!</div><small class="note">Oro en todos los roscos</small></div>':''}</div>
  <p class="note">${nb?'¡Nuevo récord!':'Tu récord: '+prev+'/25'}</p>
  ${ok===25?(S.first?`<div class="hof"><h3>⭐ SALÓN DE LA FAMA ⭐</h3><p>Rosco completo a la primera en <b>${fmt(used)}</b>. Crea tu tarjeta, súbela a historias mencionando a <b>@pirlo.sofia</b> y saldrás en las destacadas del canal.</p>
   <input id="hn" placeholder="@tuusuario" aria-label="Tu nombre o usuario" maxlength="20" autocapitalize="none" value="${esc(rec.name||'')}"><button class="btn" id="hb" style="margin-top:8px">Crear mi tarjeta</button><div id="hc"></div></div>`
@@ -618,7 +625,7 @@ function gameMenu(g){stopQ();
  ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button>${cover({icon:g.icon,col:g.col,col2:CV2[g.key],title:g.title.toUpperCase()},true)}
  <p>${RULES[g.key]}</p><p class="note">Cada quiz se juega <b>una sola vez</b>: si sales a mitad, la pregunta sigue contando.</p>
  <div class="pick">${g.list.map(q=>{const r=qr(q.id),n=g.n(q);return `<button class="rc${r&&r.done?' lk':''}" data-q="${q.id}">${qMedal(q,g)}<span><b>${q.name}</b><small>${q.sub}</small><br>${r&&r.done?`<span class="tier ${tierQ(r.score,n)}">🔒 Jugado · ${g.key==='qs'?(r.score?'pista '+(6-r.score):'sin acertar'):r.score+'/'+n}${tierQ(r.score,n)!=='none'?' · '+tierName(tierQ(r.score,n)):''}</span><br><small>Toca para ver tus respuestas</small>`:r?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span>':`<small>${g.key==='qs'?'5 pistas':g.key==='on'?n+' huecos en 3 onces':n+' '+(g.key==='ex'?'preguntas':g.key==='es'?'escudos':g.key==='sb'?'caras':g.key==='tr'?'jugadores':'rondas')} · sin jugar</small>`}</span></button>`}).join('')}</div>
- <p class="legend">${g.key==='qs'?'🥇 Oro: a la 1.ª pista · 🥈 Plata: a la 2.ª · 🥉 Bronce: a la 3.ª':'🥇 Oro: todas · 🥈 Plata: 1 fallo · 🥉 Bronce: 2 fallos'}</p>
+ <p class="legend">${g.key==='qs'?'<i class="coin oro"></i> Oro: a la 1.ª pista · <i class="coin plata"></i> Plata: a la 2.ª · <i class="coin bronce"></i> Bronce: a la 3.ª':'<i class="coin oro"></i> Oro: todas · <i class="coin plata"></i> Plata: 1 fallo · <i class="coin bronce"></i> Bronce: 2 fallos'}</p>
  <button class="btn" id="hofbtn" style="width:100%;margin-top:8px">🏆 Mi Salón de la fama</button>`);
  $('#tohome').onclick=home;$('#hofbtn').onclick=hallOfFame;
  $('#card').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ac();const q=g.list.find(x=>x.id===b.dataset.q),r=qr(q.id);r&&r.done?qResult(g,q,false):playQ(g,q)})}
@@ -726,7 +733,7 @@ function qResult(g,q,fresh){stopQ();const r=qr(q.id),n=g.n(q),s=r.score,t=tierQ(
  $('#mn').onclick=()=>gameMenu(g);$('#hofb2').onclick=hallOfFame;wireInvite(txt,'qinv')}
 function quizHof(){const done=GAMES.flatMap(g=>g.list.filter(q=>(qr(q.id)||{}).done).map(q=>[g,q]));const c={oro:0,plata:0,bronce:0};
  done.forEach(([g,q])=>{const t=tierQ(qr(q.id).score,g.n(q));if(c[t]!=null)c[t]++});
- return `<p class="tier" style="color:#c8322b;margin:18px 0 0;text-align:left;font-size:20px">LOS QUIZZES</p><div class="sum"><span>🥇 ${c.oro}</span><span>🥈 ${c.plata}</span><span>🥉 ${c.bronce}</span><span>📋 ${done.length}</span></div>
+ return `<p class="tier" style="color:#c8322b;margin:18px 0 0;text-align:left;font-size:20px">LOS QUIZZES</p><div class="sum"><span><i class="coin oro"></i> ${c.oro}</span><span><i class="coin plata"></i> ${c.plata}</span><span><i class="coin bronce"></i> ${c.bronce}</span><span>📋 ${done.length}</span></div>
  ${done.length?`<div class="pick" style="margin:4px 0">${done.map(([g,q])=>{const r=qr(q.id),n=g.n(q),t=tierQ(r.score,n);return `<div class="rc" style="cursor:default">${qMedal(q,g)}<span><b>${q.name}</b><small>${g.title}</small><br><span class="tier ${t}">${tierName(t)} · ${g.key==='qs'?(r.score?'pista '+(6-r.score):'sin acertar'):r.score+'/'+n}</span><br><small>${fdate(r.date)}</small></span></div>`}).join('')}</div>`:'<p>Todavía no has jugado ningún quiz.</p>'}`}
 $('#home').onclick=()=>{if(S.on)persist();home()};
 
