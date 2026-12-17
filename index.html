@@ -622,14 +622,41 @@ const API='https://script.google.com/macros/s/AKfycbzhf4QMjBbylv3_5ve-bsSp_wLt8V
 const RK=!!API;
 if(!rec.dev){rec.dev=Math.random().toString(36).slice(2,12);save()}
 const needHandle=()=>RK&&rec.handle===undefined;
-const cleanH=v=>{v=String(v||'').trim().toLowerCase().replace(/\s+/g,'');if(!v)return null;if(v[0]!=='@')v='@'+v;return /^@[a-z0-9._]{2,30}$/.test(v)?v:false};
-function askHandle(then){ov(`<h2>¿QUIÉN JUEGA?</h2><p>Escribe tu <b>@ de TikTok o Instagram</b> para salir en el <b>ranking</b>.</p>
- <input id="hin" placeholder="@tuusuario" maxlength="31" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Tu @ de TikTok o Instagram">
+// ---- filtro de apodos (mismo código en la página y en el servidor) ----
+const MAL_SUB = ['puta','puto','mierda','cabron','gilipoll','maricon','hijoput','hijodeput','follar','follad','chupapoll','chupamela','pajiller','subnormal','mongol','hitler','negrata','sudaca','bollera','travelo','prostitut','violador','pedofil','fuck','shit','bitch','cunt','pussy','nigger','nigga','faggot','whore','slut','asshole','bastard','retard','porn','caralho','merda','cazzo','vaffancul','stronz','puttan','mamon','mamada','idiota','imbecil','gilipoyas'];
+const MAL_PAL = ['polla','pollas','zorra','zorras','pene','culo','cono','nazi','nazis','pajero','moro','mora','sex','sexo','dick','cock','fag','rape','kkk','hdp','ctm','lpm','ptm','tonto','tonta','gay','marica','perra','perro'];
+const BIEN = ['computa','disputa','reputa','imputa','amputa','diputad'];
+function base_(t) {
+  return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't').replace(/\$/g, 's');
+}
+function norm_(t) { return base_(t).replace(/(.)\1+/g, '$1'); }
+const MAL_S = MAL_SUB.map(norm_), MAL_P = MAL_PAL.map(base_), MAL_P1 = MAL_PAL.filter(w => !/(.)\1/.test(w)).map(norm_);
+function ofensivo_(t) {
+  const limpio = String(t).replace(/@/g, '');
+  let junto = norm_(limpio).replace(/[^a-z]/g, '');
+  BIEN.forEach(w => { junto = junto.split(w).join(''); });
+  if (MAL_S.some(w => junto.includes(w))) return true;
+  const crudo = base_(limpio).split(/[^a-z]+/).filter(Boolean);
+  const pal = norm_(limpio).split(/[^a-z]+/).filter(Boolean);
+  return crudo.some(w => MAL_P.includes(w)) || pal.some(w => MAL_P1.includes(w)) || MAL_P1.includes(junto);
+}
+function apodo_(v) {
+  const t = String(v == null ? '' : v).trim().replace(/\s+/g, ' ');
+  if (t.length < 2 || t.length > 20) return null;
+  if (!/^[\p{L}\p{N} ._\-@]+$/u.test(t)) return null;
+  if (!/[\p{L}\p{N}]/u.test(t)) return null;
+  if (ofensivo_(t)) return false;
+  return t;
+}
+const cleanH=v=>apodo_(v);
+function askHandle(then){ov(`<h2>¿QUIÉN JUEGA?</h2><p>Escribe tu <b>apodo</b> para salir en el <b>ranking</b>. Puede ser el que quieras o, si prefieres, tu <b>nombre de Instagram</b>.</p>
+ <input id="hin" placeholder="Tu apodo o @ de Instagram" maxlength="20" autocomplete="off" spellcheck="false" aria-label="Tu apodo o tu nombre de Instagram">
  <p class="note" id="herr" style="color:var(--bad);min-height:1em;margin:0"></p>
  <button class="btn" id="hok" style="width:100%;font-size:21px">Jugar y salir en el ranking</button>
  <button class="btn alt" id="hno" style="width:100%;margin-top:8px">Jugar sin ranking</button>
- <p class="note" style="margin-top:10px">Tu @ y tu puntuación se verán en el ranking público. No pongas tu nombre real ni otros datos personales.</p>`);
- const go=()=>{const h=cleanH($('#hin').value);if(!h){$('#herr').textContent='Escribe un @ válido: letras, números, puntos o guiones bajos.';$('#hin').focus();return}rec.handle=h;save();SFX.tap();then()};
+ <p class="note" style="margin-top:10px">Tu apodo y tus puntuaciones se verán en el ranking público. No se permiten palabras ofensivas. No pongas datos personales como apellidos o teléfono.</p>`);
+ const go=()=>{const h=cleanH($('#hin').value);if(!h){$('#herr').textContent=h===false?'Ese apodo no está permitido. Prueba con otro.':'Escribe entre 2 y 20 letras o números (también valen espacios, puntos, guiones y @).';$('#hin').focus();return}rec.handle=h;save();SFX.tap();then()};
  $('#hok').onclick=go;$('#hin').onkeydown=e=>{if(e.key==='Enter')go()};$('#hno').onclick=()=>{rec.handle=null;save();then()};setTimeout(()=>$('#hin').focus({preventScroll:true}),50)}
 function sendScore(o){if(!RK||!rec.handle)return;const p=Object.assign({h:rec.handle,dev:rec.dev},o);p.t=Math.round(Math.max(0,Math.min(p.t||0,3600)));rec.out=rec.out||[];rec.out.push(p);save();flushScores()}
 function flushScores(){if(!RK||!rec.out||!rec.out.length)return;const list=rec.out.slice();
@@ -639,11 +666,11 @@ const rkScore=(g,s,n)=>g==='rosco'?s+'/25':g==='qs'?(s?'Pista '+(6-s):'✗'):s+'
 const rkBtn=id=>RK?`<button class="btn alt" id="${id}">📊 Ranking</button>`:'';
 function showRank(id,title,back){ov(`<h2>📊 RANKING</h2><p style="margin:0"><b>${esc(title)}</b></p><div id="rkl"><p class="note">Cargando…</p></div><button class="btn" id="rkback" style="width:100%;margin-top:6px">◀ Volver</button>`);
  $('#rkback').onclick=back;
- fetch(API+'?id='+encodeURIComponent(id)+'&h='+encodeURIComponent(rec.handle||'')).then(r=>r.json()).then(d=>{const el=$('#rkl');if(!el)return;
+ fetch(API+'?id='+encodeURIComponent(id)+'&d='+encodeURIComponent(rec.dev||'')).then(r=>r.json()).then(d=>{const el=$('#rkl');if(!el)return;
   if(!d.n){el.innerHTML='<p>Todavía no hay nadie en el ranking. ¡Puedes ser el primero!</p>';return}
   const ps=['🥇','🥈','🥉'];
-  el.innerHTML=`<ol class="rk">${d.top.map((x,i)=>`<li class="${x[0]===rec.handle?'me':''}"><span class="ps">${ps[i]||i+1}</span><span class="hn">${esc(x[0])}</span><span class="sc">${rkScore(x[4],x[1],x[2])}</span><span class="tm">${fmt(x[3])}</span></li>`).join('')}</ol>
-  <p class="note">${d.n} ${d.n===1?'jugador':'jugadores'}${d.pos?` · <b>Tu puesto: ${d.pos}.º</b>`:rec.handle?'':' · <a href="#" id="chh">Pon tu @ para salir aquí</a>'}</p>${RK&&rec.handle?`<p class="note">Juegas como <b>${esc(rec.handle)}</b> · <a href="#" id="chh">cambiar</a></p>`:''}`;
+  el.innerHTML=`<ol class="rk">${d.top.map((x,i)=>`<li class="${x[5]?'me':''}"><span class="ps">${ps[i]||i+1}</span><span class="hn">${esc(x[0])}</span><span class="sc">${rkScore(x[4],x[1],x[2])}</span><span class="tm">${fmt(x[3])}</span></li>`).join('')}</ol>
+  <p class="note">${d.n} ${d.n===1?'jugador':'jugadores'}${d.pos?` · <b>Tu puesto: ${d.pos}.º</b>`:rec.handle?'':' · <a href="#" id="chh">Pon tu apodo para salir aquí</a>'}</p>${RK&&rec.handle?`<p class="note">Juegas como <b>${esc(rec.handle)}</b> · <a href="#" id="chh">cambiar</a></p>`:''}`;
   const c=$('#chh');if(c)c.onclick=e=>{e.preventDefault();askHandle(()=>showRank(id,title,back))}
  }).catch(()=>{const el=$('#rkl');if(el)el.innerHTML='<p>No se ha podido cargar el ranking. Prueba otra vez en un rato.</p>'})}
 function tierQ(s,n){return s===n?'oro':s===n-1?'plata':s===n-2&&n>3?'bronce':s===n-2&&n===3?'bronce':'none'}
