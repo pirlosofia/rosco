@@ -196,6 +196,9 @@ body.menu .ov{background:transparent}
 .medal::before,.bigmedal .medal::before{display:none!important}
 .medal{margin-top:0}
 body,input,button{font-variant-numeric:lining-nums}
+.medl.imgic{width:58%;background:none;border:0;box-shadow:none;margin:13% 0 -5%}
+.cv.mini .medl.imgic{width:70%;box-shadow:none}
+.medl .micon{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3));animation:bob 2.4s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -553,7 +556,7 @@ function hallOfFame(){S.on=false;clearInterval(S.timer);
   $('#hofcard').innerHTML=`<div class="hof"><h3>⭐ ${esc(t.name)} ⭐</h3><input id="hn" placeholder="@tuusuario" aria-label="Tu nombre o usuario" maxlength="20" autocapitalize="none" value="${esc(rec.name||'')}"><button class="btn" id="hb" style="margin-top:8px">Crear mi tarjeta</button><div id="hc"></div></div>`;
   wireCard({id,name:t.name,items:LETTERS.map(l=>[l]),date:t.pdate||t.date},t.used||0);$('#hofcard').scrollIntoView({behavior:'smooth'})})}
 function roscoMenu(){S.on=false;clearInterval(S.timer);
- ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button>${cover({icon:'🔤',col:'#1e3470',col2:'#2f56b0',title:'EL ROSCO DE PIRLOSOFÍA'},true)}
+ ov(`<button class="btn alt back" id="tohome">← Todos los juegos</button>${cover({icon:'img/rosco_icon.webp',col:'#1e3470',col2:'#2f56b0',title:'EL ROSCO DE PIRLOSOFÍA'},true)}
  <ul><li>Una pregunta de fútbol por letra: jugadores, clubes, estadios, entrenadores, selecciones… La respuesta <b>empieza por</b> esa letra (o la <b>contiene</b>).</li><li>Escribe la respuesta y pulsa OK. Si no la sabes, <b>¡PASA!</b> y vuelves a ella en la siguiente vuelta.</li><li>Cada rosco se juega <b>una sola vez</b>. ¡Cada miércoles hay roscos nuevos!</li><li>Tienes <b>3 minutos</b>. Se aceptan nombres sin tildes y pequeñas erratas.</li></ul>
  <p class="tier" style="color:#c8322b;margin:4px 0 0">SEMANA ${weekOf(Date.now())} · roscos nuevos en ${leftTxt(nextBoundary(Date.now()))}</p>
  <div class="pick">${activeRoscos().map(r=>{const b=rec[r.id],t=tierOf(r.id);const lk=lockedUntil(r.id);return `<button class="rc${lk?' lk':''}" data-id="${r.id}" ${lk?'disabled':''}>${medalHTML(r.id)}<span><b>${r.name}</b><small>${r.sub}</small><br>${lk?`<span class="tier" style="color:#c8322b">🔒 Jugado · roscos nuevos en ${leftTxt(lk)}</span><br>`:''}${rec.cur&&rec.cur.id===r.id?'<span class="tier" style="color:#1f8a4c">▶ A medias · pulsa para seguir</span><br>':''}${t?`<span class="tier ${t}">${tierName(t)}${b!=null?' · '+b+'/25':''}</span><br><small>${nextGoal(r.id)}</small>`:'<small>Sin jugar · ¡a por la medalla!</small>'}</span></button>`}).join('')}</div>
@@ -602,12 +605,12 @@ function qMedal(q,g){const r=qr(q.id);if(!r||!r.done)return `<span class="medal 
 let Q={t:null,iv:null};
 function stopQ(){clearTimeout(Q.t);clearInterval(Q.iv);Q.t=Q.iv=null}
 function cover(o,mini){return `<div class="cv${mini?' mini':''}" style="--c1:${o.col};--c2:${o.col2||o.col}">
- ${o.chip&&!mini?`<span class="chip">${o.chip}</span>`:''}<div class="medl"><span>${o.icon}</span></div>
+ ${o.chip&&!mini?`<span class="chip">${o.chip}</span>`:''}<div class="medl${o.icon.startsWith('img/')?' imgic':''}">${o.icon.startsWith('img/')?`<img class="micon" src="${o.icon}" alt="">`:`<span>${o.icon}</span>`}</div>
  <div class="ribbon">${o.title}</div>${o.sub&&!mini?`<div class="csub">${o.sub}</div>`:''}</div>`}
 const CV2={es:'#e07a32',qs:'#8a5cb0',on:'#2f9a52',ex:'#5a6cc4',im:'#d64a44',tr:'#2f93b3',sb:'#e8913c'};
 function home(){S.on=false;clearInterval(S.timer);stopQ();
  const w=activeRoscos(),played=w.filter(r=>lockedUntil(r.id)).length;
- const items=[{k:'rosco',icon:'🔤',col:'#1e3470',col2:'#2f56b0',title:'EL ROSCO',sub:'Una pregunta por letra, de la A a la Z',chip:pending()?'▶ A MEDIAS':`SEMANA ${weekOf(Date.now())} · ${played}/${w.length}`},
+ const items=[{k:'rosco',icon:'img/rosco_icon.webp',col:'#1e3470',col2:'#2f56b0',title:'EL ROSCO',sub:'Una pregunta por letra, de la A a la Z',chip:pending()?'▶ A MEDIAS':`SEMANA ${weekOf(Date.now())} · ${played}/${w.length}`},
   ...GAMES.map(g=>({k:g.key,icon:g.icon,col:g.col,col2:CV2[g.key],title:g.title.toUpperCase(),sub:g.desc,chip:`${g.list.filter(q=>(qr(q.id)||{}).done).length}/${g.list.length} JUGADOS`}))];
  ov(`<h2 style="margin:2px 0 0">Juegos de Pirlosofía</h2><p class="note" style="margin:2px 0 6px">Desliza y toca un juego · cada uno se juega <b>una sola vez</b></p>
  <div class="carw"><button class="arr l" id="al" aria-label="Juego anterior">‹</button><div class="car" id="car">${items.map(o=>`<button class="cvb" data-g="${o.k}" aria-label="${o.title}">${cover(o)}</button>`).join('')}</div><button class="arr r" id="ar" aria-label="Juego siguiente">›</button></div>
